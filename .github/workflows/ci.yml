@@ -28,7 +28,7 @@ jobs:
       SECRET_KEY: ci-secret
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - uses: actions/setup-python@v5
         with:
@@ -70,7 +70,7 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           # Voller Verlauf, damit gitleaks auch bereits committete Secrets in der
           # Historie findet, nicht nur im aktuellen Stand.
