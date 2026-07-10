@@ -1,6 +1,6 @@
 # Stage 1: Tailwind-CSS bauen (Standalone-CLI, Version muss zu tools/build-css.ps1
 # und .github/workflows/ci.yml passen)
-FROM alpine:3.21 AS assets
+FROM alpine:3.24 AS assets
 
 ARG TAILWIND_VERSION=4.3.2
 
