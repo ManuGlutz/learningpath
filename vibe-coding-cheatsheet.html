@@ -1,0 +1,1617 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Manuel's Vibe Coding Cheat Sheet</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    background: #0d1117;
+    color: #c9d1d9;
+    font-size: 14px;
+    line-height: 1.65;
+    padding: 32px 20px 60px;
+  }
+
+  .page {
+    max-width: 860px;
+    margin: 0 auto;
+  }
+
+  /* ── Header ── */
+  .header {
+    text-align: center;
+    margin-bottom: 40px;
+    padding-bottom: 28px;
+    border-bottom: 1px solid #21262d;
+  }
+
+  .header h1 {
+    font-size: 28px;
+    font-weight: 800;
+    color: #f0f6fc;
+    letter-spacing: -0.5px;
+    margin-bottom: 6px;
+  }
+
+  .header p {
+    color: #6e7681;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+  }
+
+  /* ── Phase / Schritt ── */
+  .phase {
+    margin-bottom: 36px;
+  }
+
+  .phase-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 16px;
+  }
+
+  .phase-number {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 13px;
+    flex-shrink: 0;
+  }
+
+  .phase-title {
+    font-size: 17px;
+    font-weight: 700;
+    color: #f0f6fc;
+  }
+
+  .phase-desc {
+    font-size: 12.5px;
+    color: #6e7681;
+    margin-top: 1px;
+  }
+
+  /* Phase-Farben */
+  .p1 .phase-number { background: #1d3f6e; color: #60a5fa; }
+  .p2 .phase-number { background: #14432a; color: #34d399; }
+  .p3 .phase-number { background: #2e1d5e; color: #a78bfa; }
+  .p4 .phase-number { background: #4a2500; color: #fb923c; }
+  .p5 .phase-number { background: #1a3a3a; color: #2dd4bf; }
+  .p6 .phase-number { background: #3d1a3d; color: #f472b6; }
+  .p7 .phase-number { background: #1d2f1d; color: #86efac; }
+
+  .p1 .phase-title { color: #60a5fa; }
+  .p2 .phase-title { color: #34d399; }
+  .p3 .phase-title { color: #a78bfa; }
+  .p4 .phase-title { color: #fb923c; }
+  .p5 .phase-title { color: #2dd4bf; }
+  .p6 .phase-title { color: #f472b6; }
+  .p7 .phase-title { color: #86efac; }
+
+  /* ── Tool-Karte ── */
+  .tool-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .tool-card {
+    background: #161b22;
+    border: 1px solid #21262d;
+    border-radius: 8px;
+    padding: 14px 16px;
+    display: grid;
+    grid-template-columns: 175px 1fr;
+    gap: 0 20px;
+    align-items: start;
+  }
+
+  .tool-name {
+    font-weight: 700;
+    font-size: 13.5px;
+    color: #f0f6fc;
+    margin-bottom: 3px;
+  }
+
+  .tool-tag {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 600;
+    padding: 1px 8px;
+    border-radius: 20px;
+    background: #21262d;
+    color: #6e7681;
+    margin-bottom: 5px;
+  }
+
+  /* Download-Link & pip-Badge */
+  .tool-dl {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 10.5px;
+    font-weight: 600;
+    color: #60a5fa;
+    text-decoration: none;
+    background: #0d1d3a;
+    border: 1px solid #1d3f6e;
+    border-radius: 4px;
+    padding: 2px 8px;
+    margin-top: 2px;
+    transition: background 0.15s;
+  }
+
+  .tool-dl:hover { background: #1d3f6e; }
+
+  .pip-badge {
+    display: inline-block;
+    font-family: 'Cascadia Code', 'Fira Code', monospace;
+    font-size: 10.5px;
+    color: #a3e635;
+    background: #0d2200;
+    border: 1px solid #1a4400;
+    border-radius: 4px;
+    padding: 2px 8px;
+    margin-top: 2px;
+  }
+
+  .tool-zweck {
+    font-size: 13px;
+    color: #8b949e;
+    margin-bottom: 5px;
+  }
+
+  .tool-vorteil {
+    font-size: 12.5px;
+    color: #c9d1d9;
+    background: #0d1117;
+    border-left: 2px solid #30363d;
+    padding: 5px 10px;
+    border-radius: 0 4px 4px 0;
+  }
+
+  .vorteil-label {
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    color: #6e7681;
+    margin-bottom: 2px;
+  }
+
+  /* ── Varianten ── */
+  .variant-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .variant-card {
+    background: #161b22;
+    border: 1px solid #21262d;
+    border-radius: 8px;
+    padding: 16px;
+  }
+
+  .variant-label {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 10px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid #21262d;
+  }
+
+  .variant-a .variant-label { color: #34d399; border-color: #14432a; }
+  .variant-b .variant-label { color: #60a5fa; border-color: #1d3f6e; }
+
+  .variant-tools {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-bottom: 10px;
+  }
+
+  .vtag {
+    font-size: 11px;
+    font-weight: 600;
+    padding: 2px 9px;
+    border-radius: 20px;
+    text-decoration: none;
+  }
+
+  .vtag-green       { background: #14432a; color: #6ee7b7; }
+  .vtag-green:hover { background: #1a5c38; }
+  .vtag-blue        { background: #1d3f6e; color: #93c5fd; }
+  .vtag-blue:hover  { background: #254e8a; }
+  .vtag-gray        { background: #21262d; color: #8b949e; }
+
+  .variant-use {
+    font-size: 12.5px;
+    color: #8b949e;
+    margin-bottom: 8px;
+  }
+
+  .variant-pro {
+    font-size: 12.5px;
+    color: #c9d1d9;
+  }
+
+  .variant-pro strong { color: #f0f6fc; }
+
+  /* ── Code & Datei-Boxen ── */
+  .file-section {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 8px;
+  }
+
+  .file-box {
+    background: #161b22;
+    border: 1px solid #21262d;
+    border-radius: 8px;
+    overflow: hidden;
+  }
+
+  .file-header {
+    background: #21262d;
+    padding: 7px 14px;
+    font-family: 'Cascadia Code', 'Fira Code', monospace;
+    font-size: 11px;
+    color: #8b949e;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .file-dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+  .fd-red    { background: #f47067; }
+  .fd-yellow { background: #e3b341; }
+  .fd-green  { background: #56d364; }
+
+  .file-body {
+    padding: 12px 14px;
+  }
+
+  .file-explain {
+    font-size: 12px;
+    color: #8b949e;
+    margin-bottom: 10px;
+    line-height: 1.5;
+  }
+
+  pre {
+    font-family: 'Cascadia Code', 'Fira Code', monospace;
+    font-size: 11.5px;
+    line-height: 1.7;
+    color: #a3e635;
+    background: #0d1117;
+    border: 1px solid #21262d;
+    border-radius: 5px;
+    padding: 10px 12px;
+    overflow-x: auto;
+  }
+
+  .c-key    { color: #f47067; }
+  .c-val    { color: #a3e635; }
+  .c-comment{ color: #484f58; }
+  .c-dir    { color: #79c0ff; font-weight: 600; }
+  .c-file   { color: #c9d1d9; }
+  .c-tree   { color: #484f58; }
+  .c-note   { color: #484f58; font-style: italic; }
+
+  /* ── Warn / Tip / Info ── */
+  .callout {
+    border-radius: 6px;
+    padding: 10px 14px;
+    font-size: 12.5px;
+    margin-top: 10px;
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+  }
+
+  .callout-icon { font-size: 15px; flex-shrink: 0; margin-top: 1px; }
+
+  .callout-warn  { background: #2d1a00; border: 1px solid #6e4200; color: #e3b341; }
+  .callout-tip   { background: #0d2a1a; border: 1px solid #1a5c38; color: #56d364; }
+  .callout-info  { background: #0d1d3a; border: 1px solid #1d3f6e; color: #79c0ff; }
+
+  /* ── Workflow ── */
+  .workflow {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .wf-step {
+    display: grid;
+    grid-template-columns: 36px 1fr;
+    gap: 14px;
+    align-items: start;
+    padding: 12px 0;
+    border-bottom: 1px solid #21262d;
+  }
+
+  .wf-step:last-child { border-bottom: none; }
+
+  .wf-num {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: #21262d;
+    color: #8b949e;
+    font-size: 11px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .wf-cmd {
+    font-family: 'Cascadia Code', 'Fira Code', monospace;
+    font-size: 12px;
+    color: #a3e635;
+    background: #0d1117;
+    border: 1px solid #21262d;
+    border-radius: 4px;
+    padding: 2px 10px;
+    display: inline-block;
+    margin-bottom: 4px;
+  }
+
+  .wf-title {
+    font-weight: 600;
+    color: #f0f6fc;
+    font-size: 13px;
+    margin-bottom: 3px;
+  }
+
+  .wf-desc {
+    font-size: 12.5px;
+    color: #6e7681;
+  }
+
+  /* ── Projekt-Struktur ── */
+  .struct-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .struct-card {
+    background: #161b22;
+    border: 1px solid #21262d;
+    border-radius: 8px;
+    padding: 14px 16px;
+  }
+
+  .struct-folder {
+    font-family: 'Cascadia Code', 'Fira Code', monospace;
+    font-size: 12px;
+    font-weight: 700;
+    color: #79c0ff;
+    margin-bottom: 6px;
+  }
+
+  .struct-desc {
+    font-size: 12.5px;
+    color: #8b949e;
+    margin-bottom: 8px;
+    line-height: 1.5;
+  }
+
+  .struct-files {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .struct-file {
+    display: flex;
+    gap: 8px;
+    font-size: 12px;
+  }
+
+  .sf-name {
+    font-family: 'Cascadia Code', 'Fira Code', monospace;
+    color: #c9d1d9;
+    white-space: nowrap;
+    min-width: 110px;
+  }
+
+  .sf-desc { color: #484f58; }
+
+  /* ── Summary ── */
+  .summary-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .sum-item {
+    background: #161b22;
+    border: 1px solid #21262d;
+    border-radius: 6px;
+    padding: 8px 14px;
+    font-size: 12.5px;
+    text-decoration: none;
+    display: block;
+    transition: border-color 0.15s;
+  }
+
+  .sum-item:hover { border-color: #484f58; }
+
+  .sum-name { font-weight: 700; color: #f0f6fc; }
+  .sum-role { color: #6e7681; font-size: 11.5px; }
+  .sum-dl   { font-size: 10px; color: #484f58; margin-top: 2px; }
+
+  .sum-blue   { border-left: 3px solid #60a5fa; }
+  .sum-green  { border-left: 3px solid #34d399; }
+  .sum-purple { border-left: 3px solid #a78bfa; }
+  .sum-orange { border-left: 3px solid #fb923c; }
+  .sum-teal   { border-left: 3px solid #2dd4bf; }
+  .sum-gray   { border-left: 3px solid #30363d; }
+
+  .divider {
+    border: none;
+    border-top: 1px solid #21262d;
+    margin: 32px 0;
+  }
+
+  a { color: inherit; }
+
+  /* ── KI-Agenten ── */
+  .agent-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .agent-card {
+    background: #161b22;
+    border: 1px solid #21262d;
+    border-radius: 8px;
+    overflow: hidden;
+  }
+
+  .agent-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 16px 10px;
+    border-bottom: 1px solid #21262d;
+  }
+
+  .agent-icon {
+    font-size: 22px;
+    flex-shrink: 0;
+  }
+
+  .agent-role {
+    font-size: 14px;
+    font-weight: 700;
+    color: #f0f6fc;
+    margin-bottom: 2px;
+  }
+
+  .agent-subtitle {
+    font-size: 10.5px;
+    color: #6e7681;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+  }
+
+  .agent-body {
+    padding: 12px 16px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .agent-section-label {
+    font-size: 9.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #484f58;
+    margin-bottom: 4px;
+  }
+
+  .agent-focus {
+    font-size: 12.5px;
+    color: #8b949e;
+    line-height: 1.55;
+  }
+
+  .area-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+
+  .area-tag {
+    font-family: 'Cascadia Code', 'Fira Code', monospace;
+    font-size: 10px;
+    padding: 2px 7px;
+    border-radius: 4px;
+    background: #21262d;
+    color: #8b949e;
+    border: 1px solid #30363d;
+  }
+
+  .prompt-box {
+    background: #0d1117;
+    border: 1px solid #21262d;
+    border-radius: 5px;
+    padding: 10px 12px;
+    font-size: 11.5px;
+    color: #c9d1d9;
+    line-height: 1.6;
+    font-style: italic;
+  }
+
+  .prompt-box strong { font-style: normal; color: #f0f6fc; }
+
+  /* Agent-Akzentfarben */
+  .agent-lead    { border-top: 3px solid #60a5fa; }
+  .agent-backend { border-top: 3px solid #34d399; }
+  .agent-frontend{ border-top: 3px solid #fb923c; }
+  .agent-qa      { border-top: 3px solid #a78bfa; }
+  .agent-sec     { border-top: 3px solid #f47067; }
+
+  .agent-lead     .agent-role { color: #60a5fa; }
+  .agent-backend  .agent-role { color: #34d399; }
+  .agent-frontend .agent-role { color: #fb923c; }
+  .agent-qa       .agent-role { color: #a78bfa; }
+  .agent-sec      .agent-role { color: #f47067; }
+
+  .agent-full { grid-column: span 2; }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="header">
+    <h1>Manuel's Vibe Coding Cheat Sheet</h1>
+    <p>Python · FastAPI · PostgreSQL · Docker · VS Code · Windows</p>
+  </div>
+
+  <div class="callout callout-info" style="margin-bottom:32px; font-size:13px; line-height:1.7;">
+    <span class="callout-icon" style="font-size:18px;">📌</span>
+    <div>
+      <strong>Persönliche Empfehlung — kein universeller Standard.</strong><br>
+      Dieses Setup hat sich für mich in der Praxis bewährt: für interne Business-Applikationen, kleine bis mittlere Projekte und solo oder im kleinen Team. Stack und Vorgehensweise können je nach <em>Zweck der Applikation</em>, Teamgrösse und persönlichen Vorlieben abweichen. Nimm was passt — und lass weg, was nicht passt.
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════ -->
+  <!-- SCHRITT 1 -->
+  <!-- ══════════════════════════════════════════════ -->
+  <div class="phase p1">
+    <div class="phase-header">
+      <div class="phase-number">1</div>
+      <div>
+        <div class="phase-title">Grundsetup — Was muss lokal installiert sein?</div>
+        <div class="phase-desc">Diese Tools einmal installieren — dann steht die gesamte Entwicklungsumgebung.</div>
+      </div>
+    </div>
+
+    <div class="tool-list">
+
+      <div class="tool-card">
+        <div>
+          <div class="tool-name">VS Code</div>
+          <div class="tool-tag">Editor</div><br>
+          <a class="tool-dl" href="https://code.visualstudio.com/" target="_blank">↓ code.visualstudio.com</a>
+        </div>
+        <div>
+          <div class="tool-zweck">Der Code-Editor, in dem die gesamte Entwicklung stattfindet. Erweiterbar mit Extensions für Python, Git, Docker und viele weitere Sprachen.</div>
+          <div class="tool-vorteil">
+            <div class="vorteil-label">Vorteil</div>
+            Kostenlos, sehr weit verbreitet, riesige Extension-Bibliothek. GitHub Copilot lässt sich direkt als Extension einbinden. Läuft nativ auf Windows.
+          </div>
+        </div>
+      </div>
+
+      <div class="tool-card">
+        <div>
+          <div class="tool-name">Git für Windows</div>
+          <div class="tool-tag">Versionsverwaltung</div><br>
+          <a class="tool-dl" href="https://git-scm.com/download/win" target="_blank">↓ git-scm.com/download/win</a>
+        </div>
+        <div>
+          <div class="tool-zweck">Speichert jeden Entwicklungsschritt als Snapshot (Commit). Man kann jederzeit zu einem früheren Zustand zurück, Änderungen vergleichen oder parallel an Features arbeiten.</div>
+          <div class="tool-vorteil">
+            <div class="vorteil-label">Vorteil</div>
+            Kein Datenverlust. Kein «Datei_v2_final_WIRKLICH_FINAL.py». Klare History, wer was wann geändert hat. Git für Windows enthält auch Git Bash.
+          </div>
+        </div>
+      </div>
+
+      <div class="tool-card">
+        <div>
+          <div class="tool-name">GitHub Konto</div>
+          <div class="tool-tag">Remote Repository</div><br>
+          <a class="tool-dl" href="https://github.com/" target="_blank">↓ github.com</a>
+        </div>
+        <div>
+          <div class="tool-zweck">Cloud-Speicher für den Git-Verlauf. Ermöglicht Zusammenarbeit, Backup und ist die Basis für automatisierte Workflows (CI/CD).</div>
+          <div class="tool-vorteil">
+            <div class="vorteil-label">Vorteil</div>
+            Code ist sicher gespeichert, auch wenn der eigene Rechner ausfällt. Pull Requests ermöglichen Code-Reviews vor dem Merge in den Hauptstand.
+          </div>
+        </div>
+      </div>
+
+      <div class="tool-card">
+        <div>
+          <div class="tool-name">GitHub Copilot</div>
+          <div class="tool-tag">KI-Assistent</div><br>
+          <a class="tool-dl" href="https://github.com/features/copilot" target="_blank">↓ github.com/features/copilot</a>
+        </div>
+        <div>
+          <div class="tool-zweck">KI-gestützte Code-Vervollständigung direkt im VS Code Editor. Schlägt ganze Funktionen, Tests oder Docstrings vor, während man tippt — oder auf Chat-Befehl.</div>
+          <div class="tool-vorteil">
+            <div class="vorteil-label">Vorteil</div>
+            Reduziert Boilerplate-Code massiv. Beim Vibe-Coding das wichtigste Werkzeug: Man beschreibt in Klartext, was man will — Copilot schreibt den ersten Entwurf.
+          </div>
+        </div>
+      </div>
+
+      <div class="tool-card">
+        <div>
+          <div class="tool-name">Docker Desktop</div>
+          <div class="tool-tag">Container-Runtime</div><br>
+          <a class="tool-dl" href="https://www.docker.com/products/docker-desktop/" target="_blank">↓ docker.com/products/docker-desktop</a>
+        </div>
+        <div>
+          <div class="tool-zweck">Führt Anwendungen in isolierten Containern aus. Damit läuft z.B. die PostgreSQL-Datenbank lokal, ohne sie direkt auf Windows installieren zu müssen.</div>
+          <div class="tool-vorteil">
+            <div class="vorteil-label">Vorteil</div>
+            «Works on my machine» wird zum Standard für alle. Jeder im Team startet dieselbe Umgebung mit <code>docker compose up</code>. Benötigt WSL 2 auf Windows — wird beim Setup automatisch eingerichtet.
+          </div>
+        </div>
+      </div>
+
+      <div class="tool-card">
+        <div>
+          <div class="tool-name">Python</div>
+          <div class="tool-tag">Programmiersprache</div><br>
+          <a class="tool-dl" href="https://www.python.org/downloads/windows/" target="_blank">↓ python.org/downloads/windows</a>
+        </div>
+        <div>
+          <div class="tool-zweck">Die Hauptsprache für Backend, APIs und Automatisierungen. Empfehlung: aktuelle stabile Version (3.12+) installieren, Häkchen bei «Add Python to PATH» setzen.</div>
+          <div class="tool-vorteil">
+            <div class="vorteil-label">Vorteil</div>
+            Riesiges Ökosystem, sehr gut von KIs verstanden. Ideal für Business-Logik, Datenverarbeitung und API-Entwicklung. Lesbare Syntax erleichtert das Vibe-Coding.
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- ══════════════════════════════════════════════ -->
+  <!-- SCHRITT 2 -->
+  <!-- ══════════════════════════════════════════════ -->
+  <div class="phase p2">
+    <div class="phase-header">
+      <div class="phase-number">2</div>
+      <div>
+        <div class="phase-title">Backend-Stack — Was baut die API und die Logik?</div>
+        <div class="phase-desc">Diese Libraries werden per pip installiert — kein separater Installer nötig.</div>
+      </div>
+    </div>
+
+    <div class="tool-list">
+
+      <div class="tool-card">
+        <div>
+          <div class="tool-name">FastAPI</div>
+          <div class="tool-tag">Web-Framework</div><br>
+          <span class="pip-badge">pip install fastapi[standard]</span><br>
+          <a class="tool-dl" href="https://fastapi.tiangolo.com/" target="_blank">↗ fastapi.tiangolo.com</a>
+        </div>
+        <div>
+          <div class="tool-zweck">Baut die HTTP-API: Routen (z.B. <code>GET /users</code>), Request-Verarbeitung, Response-Formatierung. Alles wird mit Python-Funktionen und Typ-Hints definiert.</div>
+          <div class="tool-vorteil">
+            <div class="vorteil-label">Vorteil</div>
+            Sehr schnell in der Entwicklung. Generiert automatisch eine interaktive API-Dokumentation unter <strong>/docs</strong> (Swagger UI) und <strong>/redoc</strong>. Eingaben werden automatisch validiert.
+          </div>
+        </div>
+      </div>
+
+      <div class="tool-card">
+        <div>
+          <div class="tool-name">SQLAlchemy</div>
+          <div class="tool-tag">ORM</div><br>
+          <span class="pip-badge">pip install sqlalchemy</span><br>
+          <a class="tool-dl" href="https://www.sqlalchemy.org/" target="_blank">↗ sqlalchemy.org</a>
+        </div>
+        <div>
+          <div class="tool-zweck">ORM = Object Relational Mapper. Übersetzt Python-Klassen in Datenbank-Tabellen. Statt SQL-Queries schreibt man Python: <code>db.query(User).filter(...)</code></div>
+          <div class="tool-vorteil">
+            <div class="vorteil-label">Vorteil</div>
+            Kein rohes SQL nötig. Weniger Fehleranfälligkeit, bessere Lesbarkeit. Wechsel der Datenbank (z.B. auf SQLite für Tests) ohne Code-Änderungen möglich.
+          </div>
+        </div>
+      </div>
+
+      <div class="tool-card">
+        <div>
+          <div class="tool-name">Alembic</div>
+          <div class="tool-tag">DB-Migrationen</div><br>
+          <span class="pip-badge">pip install alembic</span><br>
+          <a class="tool-dl" href="https://alembic.sqlalchemy.org/" target="_blank">↗ alembic.sqlalchemy.org</a>
+        </div>
+        <div>
+          <div class="tool-zweck">Verwaltet Änderungen am Datenbankschema (neue Spalten, Tabellen, Umbenennungen) als versionierte Migrationsskripte — ähnlich wie Git für die Datenbankstruktur.</div>
+          <div class="tool-vorteil">
+            <div class="vorteil-label">Vorteil</div>
+            Schema-Änderungen sind nachvollziehbar und reproduzierbar. Kein manuelles SQL-Anpassen der DB mehr. Rollback bei Problemen möglich mit <code>alembic downgrade -1</code>.
+          </div>
+        </div>
+      </div>
+
+      <div class="tool-card">
+        <div>
+          <div class="tool-name">Pydantic</div>
+          <div class="tool-tag">Validierung / Schemas</div><br>
+          <span class="pip-badge">pip install pydantic</span><br>
+          <a class="tool-dl" href="https://docs.pydantic.dev/" target="_blank">↗ docs.pydantic.dev</a>
+        </div>
+        <div>
+          <div class="tool-zweck">Definiert die Form von Daten (Schemas): Was darf rein in eine API, was kommt raus. FastAPI nutzt Pydantic automatisch für Request- und Response-Validierung.</div>
+          <div class="tool-vorteil">
+            <div class="vorteil-label">Vorteil</div>
+            Fehlerhafte Eingaben werden automatisch abgefangen und sauber mit Fehlermeldung zurückgegeben — ohne eigene Validierungslogik schreiben zu müssen. Kommt mit FastAPI mit.
+          </div>
+        </div>
+      </div>
+
+      <div class="tool-card">
+        <div>
+          <div class="tool-name">Ruff</div>
+          <div class="tool-tag">Linter &amp; Formatter</div><br>
+          <span class="pip-badge">pip install ruff</span><br>
+          <a class="tool-dl" href="https://docs.astral.sh/ruff/" target="_blank">↗ docs.astral.sh/ruff</a>
+        </div>
+        <div>
+          <div class="tool-zweck">Prüft den Code auf Stilfehler, unbenutzte Importe und häufige Bugs. Formatiert den Code automatisch in einen einheitlichen Stil.</div>
+          <div class="tool-vorteil">
+            <div class="vorteil-label">Vorteil</div>
+            Ersetzt flake8, black und isort in einem einzigen Tool. Extrem schnell (in Rust geschrieben). Hält KI-generierten Code sauber und einheitlich.
+          </div>
+        </div>
+      </div>
+
+      <div class="tool-card">
+        <div>
+          <div class="tool-name">pytest</div>
+          <div class="tool-tag">Test-Framework</div><br>
+          <span class="pip-badge">pip install pytest</span><br>
+          <a class="tool-dl" href="https://docs.pytest.org/" target="_blank">↗ docs.pytest.org</a>
+        </div>
+        <div>
+          <div class="tool-zweck">Führt automatisierte Tests aus. Man schreibt Funktionen, die prüfen ob der Code das Richtige tut — z.B. ob eine API den richtigen Status-Code zurückgibt.</div>
+          <div class="tool-vorteil">
+            <div class="vorteil-label">Vorteil</div>
+            Beim Vibe-Coding entstehen schnell unbeabsichtigte Fehler durch Änderungen. Tests fangen diese sofort ab, bevor sie in Produktion landen.
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- ══════════════════════════════════════════════ -->
+  <!-- SCHRITT 3 -->
+  <!-- ══════════════════════════════════════════════ -->
+  <div class="phase p3">
+    <div class="phase-header">
+      <div class="phase-number">3</div>
+      <div>
+        <div class="phase-title">Datenbank — Wo werden die Daten gespeichert?</div>
+        <div class="phase-desc">PostgreSQL läuft lokal in Docker — kein separates Installieren auf Windows nötig.</div>
+      </div>
+    </div>
+
+    <div class="tool-list">
+
+      <div class="tool-card">
+        <div>
+          <div class="tool-name">PostgreSQL</div>
+          <div class="tool-tag">Datenbank</div><br>
+          <span style="font-size:11px; color:#6e7681;">läuft via Docker Compose</span>
+        </div>
+        <div>
+          <div class="tool-zweck">Die relationale Datenbank, in der alle Anwendungsdaten gespeichert werden: Benutzer, Aufträge, Produkte, Einstellungen etc.</div>
+          <div class="tool-vorteil">
+            <div class="vorteil-label">Vorteil</div>
+            Robust, weit verbreitet, kostenlos und Open Source. Unterstützt komplexe Abfragen und grosse Datenmengen. Der Industriestandard für Business-Anwendungen.
+          </div>
+        </div>
+      </div>
+
+      <div class="tool-card">
+        <div>
+          <div class="tool-name">Docker Compose</div>
+          <div class="tool-tag">Lokaler Betrieb</div><br>
+          <span style="font-size:11px; color:#6e7681;">in Docker Desktop enthalten</span>
+        </div>
+        <div>
+          <div class="tool-zweck">Startet PostgreSQL (und weitere Services) als Container mit einem einzigen Befehl. Die Konfiguration steht in <code>docker-compose.yml</code> im Projektordner.</div>
+          <div class="tool-vorteil">
+            <div class="vorteil-label">Vorteil</div>
+            Keine manuelle Installation von PostgreSQL auf Windows. Datenbankversion, Port und Zugangsdaten sind für alle im Team identisch. Mit <code>docker compose down -v</code> komplett zurücksetzen.
+          </div>
+        </div>
+      </div>
+
+      <div class="tool-card">
+        <div>
+          <div class="tool-name">DBeaver</div>
+          <div class="tool-tag">DB-Admin (optional)</div><br>
+          <a class="tool-dl" href="https://dbeaver.io/download/" target="_blank">↓ dbeaver.io/download</a>
+        </div>
+        <div>
+          <div class="tool-zweck">Grafische Windows-Oberfläche, um direkt in der Datenbank zu schauen: Tabellen ansehen, SQL ausführen, Daten prüfen und bearbeiten.</div>
+          <div class="tool-vorteil">
+            <div class="vorteil-label">Vorteil</div>
+            Beim Debugging sofort sehen, was in der DB gespeichert ist — ohne Terminal. Unterstützt PostgreSQL und viele weitere Datenbanken. Kostenlose Community Edition reicht aus.
+          </div>
+        </div>
+      </div>
+
+      <div class="tool-card">
+        <div>
+          <div class="tool-name">pgAdmin</div>
+          <div class="tool-tag">DB-Admin (Alternative)</div><br>
+          <a class="tool-dl" href="https://www.pgadmin.org/download/" target="_blank">↓ pgadmin.org/download</a>
+        </div>
+        <div>
+          <div class="tool-zweck">Offizielle Verwaltungsoberfläche für PostgreSQL. Läuft als Web-App im Browser. Alternative zu DBeaver — spezialisiert auf PostgreSQL.</div>
+          <div class="tool-vorteil">
+            <div class="vorteil-label">Vorteil</div>
+            Voller Funktionsumfang speziell für PostgreSQL. Kann auch als Container in Docker Compose mitgestartet werden, dann kein separater Installer nötig.
+          </div>
+        </div>
+      </div>
+
+      <div class="tool-card">
+        <div>
+          <div class="tool-name">nginx</div>
+          <div class="tool-tag">Reverse Proxy</div><br>
+          <span style="font-size:11px; color:#6e7681;">läuft via Docker Compose</span>
+        </div>
+        <div>
+          <div class="tool-zweck">Sitzt als Reverse Proxy vor der FastAPI-App und nimmt alle eingehenden HTTP-Anfragen entgegen. Leitet Requests an FastAPI weiter, liefert statische Dateien direkt aus und kann SSL/TLS terminieren.</div>
+          <div class="tool-vorteil">
+            <div class="vorteil-label">Vorteil</div>
+            FastAPI ist nicht für den Direktbetrieb im Internet gedacht — nginx übernimmt das. Liefert <code>app/static/</code> ohne Python-Overhead, schützt vor direktem Zugriff auf den App-Server und ermöglicht einfaches HTTPS. Läuft als zusätzlicher Container in <code>docker-compose.yml</code>: kein separater Installer.
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="callout callout-info" style="margin-top:12px;">
+      <span class="callout-icon">🔌</span>
+      <div>
+        <strong>Verbindungsstring (in .env):</strong><br>
+        <code>DATABASE_URL=postgresql://user:password@db:5432/appdb</code><br>
+        <span style="font-size:12px; color:#6e7681; margin-top:4px; display:block;">
+          <strong>db</strong> = Hostname des Containers (so heisst der Service in docker-compose.yml) &nbsp;·&nbsp;
+          <strong>5432</strong> = Standard-Port von PostgreSQL &nbsp;·&nbsp;
+          <strong>appdb</strong> = Name der Datenbank
+        </span>
+      </div>
+    </div>
+
+  </div>
+
+  <hr class="divider">
+
+  <!-- ══════════════════════════════════════════════ -->
+  <!-- SCHRITT 4 -->
+  <!-- ══════════════════════════════════════════════ -->
+  <div class="phase p4">
+    <div class="phase-header">
+      <div class="phase-number">4</div>
+      <div>
+        <div class="phase-title">Frontend — Was sieht der Benutzer?</div>
+        <div class="phase-desc">Zwei Varianten je nach Komplexität — für die meisten internen Tools reicht Variante A.</div>
+      </div>
+    </div>
+
+    <div class="variant-grid">
+      <div class="variant-card variant-a">
+        <div class="variant-label">Variante A — Einfaches internes Tool</div>
+        <div class="variant-tools">
+          <a class="vtag vtag-green" href="https://jinja.palletsprojects.com/" target="_blank">Jinja2</a>
+          <a class="vtag vtag-green" href="https://tailwindcss.com/" target="_blank">Tailwind CSS</a>
+          <span class="vtag vtag-gray">Server-Side Rendering</span>
+        </div>
+        <div class="variant-use">
+          <strong style="color:#c9d1d9;">Wann?</strong> Admin-Panels, Formulare, interne Dashboards, einfache Workflows, Reporting-Tools.
+        </div>
+        <div class="variant-pro">
+          <strong>Jinja2</strong> <span style="color:#6e7681;">(pip install jinja2)</span><br>
+          Template-Engine in Python. FastAPI rendert HTML direkt auf dem Server — kein separates Frontend-Projekt nötig. Man schreibt normales HTML mit kleinen Python-Ausdrücken drin.<br><br>
+          <strong>Tailwind CSS</strong> <span style="color:#6e7681;">(via CDN — kein npm nötig)</span><br>
+          CSS-Framework mit fertigen Klassen. Schnelles Styling ohne eigene CSS-Datei schreiben zu müssen. Einfach den CDN-Link im HTML einbinden.<br><br>
+          <strong style="color:#34d399;">Vorteil:</strong> Viel weniger Komplexität. Keine JavaScript-Frameworks, kein Build-Prozess, kein Node.js. Ideal wenn die KI das ganze Frontend generieren soll.
+        </div>
+      </div>
+
+      <div class="variant-card variant-b">
+        <div class="variant-label">Variante B — Moderne Web-App</div>
+        <div class="variant-tools">
+          <a class="vtag vtag-blue" href="https://react.dev/" target="_blank">React</a>
+          <a class="vtag vtag-green" href="https://tailwindcss.com/" target="_blank">Tailwind CSS</a>
+          <span class="vtag vtag-gray">REST API</span>
+        </div>
+        <div class="variant-use">
+          <strong style="color:#c9d1d9;">Wann?</strong> Komplexe, interaktive Oberflächen, Single-Page-Applications, viele dynamische Komponenten.
+        </div>
+        <div class="variant-pro">
+          <strong>React</strong> <span style="color:#6e7681;">(via Node.js + npm)</span><br>
+          JavaScript-Library für UI-Komponenten. Das Frontend läuft komplett im Browser und kommuniziert über die FastAPI-REST-API. Erfordert eine separate Node.js-Installation.<br><br>
+          <strong>Tailwind CSS</strong><br>
+          Gleicher Styling-Ansatz wie in Variante A — einheitliches Aussehen möglich.<br><br>
+          <strong style="color:#60a5fa;">Vorteil:</strong> Sehr reaktive Oberflächen, beste User Experience bei komplexen Interaktionen. Aber: mehr Setup, mehr Komplexität, zwei separate Projekte.
+        </div>
+      </div>
+    </div>
+
+    <div class="callout callout-tip" style="margin-top:12px;">
+      <span class="callout-icon">💡</span>
+      <div>
+        <strong>Empfehlung für den Start:</strong> Variante A (Jinja2 + Tailwind via CDN) ist beim Vibe-Coding deutlich schneller. Kein Build-Prozess, kein Node.js, keine getrennte API-Schicht. Interaktive Elemente lassen sich bei Bedarf mit etwas JavaScript ergänzen.
+      </div>
+    </div>
+
+  </div>
+
+  <hr class="divider">
+
+  <!-- ══════════════════════════════════════════════ -->
+  <!-- SCHRITT 5 -->
+  <!-- ══════════════════════════════════════════════ -->
+  <div class="phase p5">
+    <div class="phase-header">
+      <div class="phase-number">5</div>
+      <div>
+        <div class="phase-title">Projektstruktur — Wie ist der Code organisiert?</div>
+        <div class="phase-desc">Eine klare Struktur hilft der KI, bessere Vorschläge zu machen — und dir, den Überblick zu behalten.</div>
+      </div>
+    </div>
+
+    <div class="struct-grid">
+
+      <div class="struct-card">
+        <div class="struct-folder">app/main.py</div>
+        <div class="struct-desc">Der Einstiegspunkt der FastAPI-Anwendung. Hier wird die App gestartet, Router eingebunden und Middleware konfiguriert.</div>
+      </div>
+
+      <div class="struct-card">
+        <div class="struct-folder">app/api/</div>
+        <div class="struct-desc">Enthält alle API-Routen, aufgeteilt nach Thema (z.B. <code>users.py</code>, <code>orders.py</code>). Jede Datei definiert einen Router mit HTTP-Endpoints.</div>
+      </div>
+
+      <div class="struct-card">
+        <div class="struct-folder">app/models/</div>
+        <div class="struct-desc">SQLAlchemy-Datenbankmodelle. Jede Klasse entspricht einer Tabelle in der DB. Hier sind Spalten, Typen und Beziehungen definiert.</div>
+      </div>
+
+      <div class="struct-card">
+        <div class="struct-folder">app/schemas/</div>
+        <div class="struct-desc">Pydantic-Schemas für API-Input und Output. Trennt die interne DB-Struktur von dem, was nach aussen sichtbar ist (z.B. kein Passwort in der Response).</div>
+      </div>
+
+      <div class="struct-card">
+        <div class="struct-folder">app/services/</div>
+        <div class="struct-desc">Die eigentliche Businesslogik. Die API-Routen rufen Services auf — die Services erledigen die Datenbankoperationen und setzen die Geschäftsregeln um.</div>
+      </div>
+
+      <div class="struct-card">
+        <div class="struct-folder">docs/</div>
+        <div class="struct-desc">Wissensbasis für Mensch und KI. Konzepte, Prozesse, API-Beschreibungen und Design-Prototypen. Je besser dokumentiert, desto besser die KI-Vorschläge.</div>
+      </div>
+
+      <div class="struct-card">
+        <div class="struct-folder">alembic/</div>
+        <div class="struct-desc">Alle Datenbankmigrationen als versionierte Skripte. Jede Schema-Änderung wird hier festgehalten und kann angewendet oder zurückgerollt werden.</div>
+      </div>
+
+      <div class="struct-card">
+        <div class="struct-folder">tests/</div>
+        <div class="struct-desc">pytest-Testdateien. Die Struktur spiegelt idealerweise <code>app/</code> — also <code>tests/api/</code>, <code>tests/services/</code> usw.</div>
+      </div>
+
+    </div>
+
+    <div style="margin-top: 12px;">
+      <pre><span class="c-dir">project-name/</span>
+<span class="c-tree">│</span>
+<span class="c-tree">├── </span><span class="c-dir">app/</span>
+<span class="c-tree">│   ├── </span><span class="c-file">main.py</span>           <span class="c-note"># Einstiegspunkt</span>
+<span class="c-tree">│   ├── </span><span class="c-dir">api/</span>              <span class="c-note"># HTTP-Routen</span>
+<span class="c-tree">│   ├── </span><span class="c-dir">models/</span>           <span class="c-note"># DB-Tabellen</span>
+<span class="c-tree">│   ├── </span><span class="c-dir">schemas/</span>          <span class="c-note"># API-Datenformen</span>
+<span class="c-tree">│   ├── </span><span class="c-dir">services/</span>         <span class="c-note"># Businesslogik</span>
+<span class="c-tree">│   ├── </span><span class="c-dir">templates/</span>        <span class="c-note"># Jinja HTML</span>
+<span class="c-tree">│   └── </span><span class="c-dir">static/</span>           <span class="c-note"># CSS, JS, Bilder</span>
+<span class="c-tree">├── </span><span class="c-dir">alembic/</span>              <span class="c-note"># DB-Migrationen</span>
+<span class="c-tree">├── </span><span class="c-dir">tests/</span>                <span class="c-note"># Automatische Tests</span>
+<span class="c-tree">├── </span><span class="c-dir">docs/</span>                 <span class="c-note"># Konzepte &amp; Beschreibungen</span>
+<span class="c-tree">├── </span><span class="c-file">.env</span>                  <span class="c-note"># Lokale Konfiguration (nicht ins Git!)</span>
+<span class="c-tree">├── </span><span class="c-file">.gitignore</span>
+<span class="c-tree">├── </span><span class="c-file">docker-compose.yml</span>
+<span class="c-tree">├── </span><span class="c-file">requirements.txt</span>
+<span class="c-tree">└── </span><span class="c-file">README.md</span></pre>
+    </div>
+
+  </div>
+
+  <hr class="divider">
+
+  <!-- ══════════════════════════════════════════════ -->
+  <!-- SCHRITT 6 -->
+  <!-- ══════════════════════════════════════════════ -->
+  <div class="phase p6">
+    <div class="phase-header">
+      <div class="phase-number">6</div>
+      <div>
+        <div class="phase-title">Wichtige Konfigurationsdateien</div>
+        <div class="phase-desc">Drei Dateien, die in jedem Projekt gleich aussehen sollten — aber unterschiedliche Zwecke haben.</div>
+      </div>
+    </div>
+
+    <div class="file-section">
+
+      <div class="file-box">
+        <div class="file-header">
+          <span class="file-dot fd-red"></span>
+          <span class="file-dot fd-yellow"></span>
+          <span class="file-dot fd-green"></span>
+          &nbsp;.env
+        </div>
+        <div class="file-body">
+          <div class="file-explain">
+            Enthält alle <strong>umgebungsspezifischen Einstellungen</strong>: Datenbankverbindung, Zugangsdaten, Umgebung (dev/prod), geheime Schlüssel. Die App liest diese Werte beim Start automatisch ein (via python-dotenv oder Pydantic Settings).
+          </div>
+          <pre><span class="c-key">APP_ENV</span>=<span class="c-val">development</span>
+<span class="c-key">DATABASE_URL</span>=<span class="c-val">postgresql://</span>
+  <span class="c-val">user:password@db:5432/appdb</span>
+<span class="c-key">SECRET_KEY</span>=<span class="c-val">change-me-in-prod</span></pre>
+          <div class="callout callout-warn" style="margin-top:10px;">
+            <span class="callout-icon">⚠️</span>
+            <div><strong>Nie ins Git!</strong> Diese Datei enthält Passwörter und Tokens. Muss immer in .gitignore stehen. Für Staging und Produktion je eine eigene .env-Datei auf dem Server anlegen.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="file-box">
+        <div class="file-header">
+          <span class="file-dot fd-red"></span>
+          <span class="file-dot fd-yellow"></span>
+          <span class="file-dot fd-green"></span>
+          &nbsp;.gitignore (Windows)
+        </div>
+        <div class="file-body">
+          <div class="file-explain">
+            Teilt Git mit, welche Dateien und Ordner <strong>nicht versioniert</strong> werden sollen. Verhindert, dass Passwörter, temporäre Dateien oder grosse Build-Artefakte ins Repository gelangen.
+          </div>
+          <pre><span class="c-comment"># Konfiguration mit Passwörtern</span>
+.env
+
+<span class="c-comment"># Python-Bytecode (automatisch generiert)</span>
+__pycache__/
+*.pyc
+.venv/
+
+<span class="c-comment"># JavaScript-Pakete (sehr gross)</span>
+node_modules/
+dist/
+
+<span class="c-comment"># Windows-Systemdateien</span>
+Thumbs.db
+desktop.ini</pre>
+        </div>
+      </div>
+
+    </div>
+
+    <div style="margin-top: 12px;">
+      <div class="file-box">
+        <div class="file-header">
+          <span class="file-dot fd-red"></span>
+          <span class="file-dot fd-yellow"></span>
+          <span class="file-dot fd-green"></span>
+          &nbsp;docs/ — Die Wissensbasis für Mensch und KI
+        </div>
+        <div class="file-body">
+          <div class="file-explain">
+            Das <code>docs/</code>-Verzeichnis ist der wichtigste Unterschied beim Vibe-Coding. Hier werden Konzepte, Prozesse und Designentscheide dokumentiert — nicht als Selbstzweck, sondern damit die KI den Kontext versteht und gezielt passende Vorschläge machen kann.
+          </div>
+          <div class="struct-files" style="gap:8px;">
+            <div class="struct-file">
+              <span class="sf-name">concept.md</span>
+              <span class="sf-desc">Was soll die Anwendung tun? Fachliche Konzepte, Domänenlogik, Begriffserklärungen — in Klartext.</span>
+            </div>
+            <div class="struct-file">
+              <span class="sf-name">process.md</span>
+              <span class="sf-desc">Wie laufen Prozesse ab? Workflows, Statusübergänge, Geschäftsregeln — z.B. als Schrittliste.</span>
+            </div>
+            <div class="struct-file">
+              <span class="sf-name">api.md</span>
+              <span class="sf-desc">Welche Endpunkte gibt es? Was erwarten und liefern sie? Ergänzt die automatische OpenAPI-Dokumentation.</span>
+            </div>
+            <div class="struct-file">
+              <span class="sf-name">design.html</span>
+              <span class="sf-desc">HTML-Prototyp des Designs. Die KI kann daraus direkt Jinja-Templates oder React-Komponenten generieren.</span>
+            </div>
+          </div>
+          <div class="callout callout-tip" style="margin-top:12px;">
+            <span class="callout-icon">💡</span>
+            <div>Je besser das <code>docs/</code>-Verzeichnis gepflegt ist, desto weniger muss man der KI erklären. Ein guter Prompt: <em>«Lies docs/concept.md und implementiere Feature X nach diesem Muster.»</em></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <hr class="divider">
+
+  <!-- ══════════════════════════════════════════════ -->
+  <!-- SCHRITT 7 -->
+  <!-- ══════════════════════════════════════════════ -->
+  <div class="phase p7">
+    <div class="phase-header">
+      <div class="phase-number">7</div>
+      <div>
+        <div class="phase-title">Vibe-Coding-Workflow — Von der Idee zur Umsetzung</div>
+        <div class="phase-desc">Nicht linear, sondern iterativ. Zuerst Fundament und Klarheit schaffen — dann fragmentiert umsetzen, was als nächstes Sinn macht.</div>
+      </div>
+    </div>
+
+    <div class="callout callout-info" style="margin-bottom:14px;">
+      <span class="callout-icon">💡</span>
+      <div>
+        Der entscheidende Unterschied zum klassischen Entwickeln: Die KI übernimmt die Umsetzung — aber <strong>du steuerst was, warum und in welcher Reihenfolge.</strong> Je besser die Anforderungen beschrieben sind, desto besser der Output. Technische Details kommen danach.
+      </div>
+    </div>
+
+    <div class="workflow">
+
+      <div class="wf-step">
+        <div class="wf-num">1</div>
+        <div>
+          <div class="wf-title">Repo aufsetzen &amp; Grundstruktur anlegen</div>
+          <div class="wf-cmd">git init &nbsp;→&nbsp; GitHub Repo erstellen &nbsp;→&nbsp; Ordner anlegen</div>
+          <div class="wf-desc">GitHub-Repository erstellen, lokal klonen, Projektstruktur anlegen (<code>app/</code>, <code>docs/</code>, <code>tests/</code>). Dateien <code>.gitignore</code>, <code>.env</code>, <code>docker-compose.yml</code> und <code>requirements.txt</code> erstellen — auch wenn sie noch leer sind. Das gibt der KI von Anfang an den richtigen Kontext.</div>
+        </div>
+      </div>
+
+      <div class="wf-step">
+        <div class="wf-num">2</div>
+        <div>
+          <div class="wf-title">Anforderungen &amp; Beispiele definieren — das Wichtigste</div>
+          <div class="wf-cmd">docs/concept.md &nbsp;·&nbsp; docs/process.md &nbsp;·&nbsp; docs/design.html</div>
+          <div class="wf-desc">
+            In <code>docs/</code> schriftlich festhalten: Was soll die App tun? Für wen? Mit welchen Daten? Konkrete Beispiele sind Gold wert — kein «irgendwie eine Liste», sondern «eine Liste von Aufträgen mit Status, Datum und Kundennamen».<br><br>
+            <strong style="color:#f0f6fc;">Je konkreter die Beschreibung, desto besser die KI-Ergebnisse.</strong> Skizzen, Beispiel-Inputs/Outputs, HTML-Mockups — alles in <code>docs/</code> ablegen.
+          </div>
+        </div>
+      </div>
+
+      <div class="wf-step">
+        <div class="wf-num">3</div>
+        <div>
+          <div class="wf-title">KI erarbeitet den Umsetzungsplan</div>
+          <div class="wf-cmd">Copilot Chat / Claude: «Lies docs/ und erstelle einen Umsetzungsplan»</div>
+          <div class="wf-desc">
+            Die Anforderungsdokumente an die KI übergeben und sie bitten, einen strukturierten Umsetzungsplan zu erstellen: welche Datenbankmodelle, welche API-Endpunkte, welche Frontend-Seiten, in welcher Reihenfolge.<br><br>
+            Den Plan als <code>docs/plan.md</code> speichern. Reviewen: Macht die Reihenfolge Sinn? Fehlt etwas? Ist etwas zu komplex — kann es vereinfacht werden?
+          </div>
+        </div>
+      </div>
+
+      <div class="wf-step">
+        <div class="wf-num">4</div>
+        <div>
+          <div class="wf-title">Basis-Setup umsetzen lassen</div>
+          <div class="wf-cmd">docker compose up -d &nbsp;·&nbsp; alembic init &nbsp;·&nbsp; FastAPI Grundgerüst</div>
+          <div class="wf-desc">Die KI setzt das technische Grundgerüst auf: <code>main.py</code>, Datenbankverbindung, erstes leeres Modell, Docker Compose konfigurieren. Ziel: die App startet durch, auch wenn sie noch nichts tut. Danach unter <code>http://localhost:8000/docs</code> prüfen.</div>
+        </div>
+      </div>
+
+      <div class="wf-step">
+        <div class="wf-num">5</div>
+        <div>
+          <div class="wf-title">Fragmentiert umsetzen — Stück für Stück</div>
+          <div class="wf-cmd">«Implementiere jetzt Schritt 3 aus docs/plan.md»</div>
+          <div class="wf-desc">
+            Ab hier wird nicht mehr linear gearbeitet. Man wählt aus dem Plan den nächsten sinnvollen Schritt — nicht immer von oben nach unten. Was hat gerade Priorität? Was blockiert anderes? Was ist am einfachsten zu validieren?<br><br>
+            Jede Umsetzung ist ein Zyklus: KI implementiert → testen → committen → nächstes Fragment wählen. Die Reihenfolge ergibt sich aus dem Kontext, nicht aus einem fixen Plan.
+          </div>
+        </div>
+      </div>
+
+      <div class="wf-step">
+        <div class="wf-num">6</div>
+        <div>
+          <div class="wf-title">Qualität sichern nach jedem Fragment</div>
+          <div class="wf-cmd">ruff check . &nbsp;·&nbsp; pytest &nbsp;·&nbsp; alembic upgrade head</div>
+          <div class="wf-desc">Nach jeder Umsetzung kurz prüfen: Ruff für Codequalität, pytest für Funktionalität, Alembic wenn das Schema geändert wurde. Kleine, häufige Commits halten die History sauber und erlauben einfaches Zurückrollen.</div>
+        </div>
+      </div>
+
+      <div class="wf-step">
+        <div class="wf-num">7</div>
+        <div>
+          <div class="wf-title">Committen &amp; auf GitHub sichern</div>
+          <div class="wf-cmd">git add . &amp;&amp; git commit -m "feat: ..." &amp;&amp; git push</div>
+          <div class="wf-desc">Nach jedem abgeschlossenen Fragment committen und pushen. So ist der Fortschritt gesichert, die History bleibt nachvollziehbar und bei Problemen kann man auf einen funktionierenden Stand zurück.</div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="callout callout-tip" style="margin-top:14px;">
+      <span class="callout-icon">🔄</span>
+      <div>
+        <strong>Plan ≠ Fahrplan.</strong> Der Umsetzungsplan aus Schritt 3 ist ein lebendiges Dokument. Wenn sich beim Bauen herausstellt, dass etwas einfacher oder anders gelöst werden kann — plan.md anpassen. Die KI hat ihn erstellt, du entscheidest ob er noch stimmt.
+      </div>
+    </div>
+
+  </div>
+
+  <hr class="divider">
+
+  <!-- ══════════════════════════════════════════════ -->
+  <!-- SCHRITT 8 -->
+  <!-- ══════════════════════════════════════════════ -->
+  <div class="phase" style="margin-bottom:36px;">
+    <div class="phase-header">
+      <div class="phase-number" style="background:#1a1a2e; color:#c084fc;">8</div>
+      <div>
+        <div class="phase-title" style="color:#c084fc;">GitHub Copilot Agents — Rollen konfigurieren</div>
+        <div class="phase-desc">Copilot Agents sind spezialisierte KI-Assistenten innerhalb von VS Code, die auf eine bestimmte Aufgabe oder Rolle ausgerichtet sind. Über Instruktionsdateien weiss Copilot, in welchem Kontext er arbeitet — und liefert deutlich fokussiertere Ergebnisse.</div>
+      </div>
+    </div>
+
+    <!-- Wie funktionieren Copilot Agents -->
+    <div class="file-box" style="margin-bottom:14px;">
+      <div class="file-header">
+        <span class="file-dot fd-red"></span><span class="file-dot fd-yellow"></span><span class="file-dot fd-green"></span>
+        &nbsp;Wie funktionieren Copilot Agents in VS Code?
+      </div>
+      <div class="file-body">
+        <div class="file-explain" style="margin-bottom:12px;">
+          GitHub Copilot in VS Code kennt verschiedene Arten von Agenten und Kontextquellen. Für rollenbasiertes Vibe-Coding sind drei davon besonders wichtig:
+        </div>
+        <div class="struct-files" style="gap:12px;">
+          <div class="struct-file" style="align-items:flex-start;">
+            <span class="sf-name" style="min-width:230px; color:#79c0ff;">.github/copilot-instructions.md</span>
+            <span class="sf-desc" style="color:#8b949e;">Wird von Copilot <strong style="color:#c9d1d9;">automatisch</strong> bei jedem Chat geladen. Enthält die Basis-Instruktionen für das gesamte Repo: Stack, Konventionen, Projektstruktur. Einmal schreiben — immer aktiv.</span>
+          </div>
+          <div class="struct-file" style="align-items:flex-start;">
+            <span class="sf-name" style="min-width:230px; color:#79c0ff;">docs/agents/&lt;rolle&gt;.md</span>
+            <span class="sf-desc" style="color:#8b949e;">Rollen-spezifische Instruktionsdateien. Man referenziert sie im Chat mit <code style="color:#a3e635;">#file:docs/agents/backend.md</code>. Copilot übernimmt dann diese Rolle für die aktuelle Konversation.</span>
+          </div>
+          <div class="struct-file" style="align-items:flex-start;">
+            <span class="sf-name" style="min-width:230px; color:#79c0ff;">@workspace · @github · @terminal</span>
+            <span class="sf-desc" style="color:#8b949e;">Eingebaute Copilot-Agenten. <strong style="color:#c9d1d9;">@workspace</strong> kennt alle Dateien im Projekt, <strong style="color:#c9d1d9;">@github</strong> hat Zugriff auf Issues und PRs, <strong style="color:#c9d1d9;">@terminal</strong> hilft bei Shell-Befehlen.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Basis-Instruktionen -->
+    <div class="file-box" style="margin-bottom:14px;">
+      <div class="file-header">
+        <span class="file-dot fd-red"></span><span class="file-dot fd-yellow"></span><span class="file-dot fd-green"></span>
+        &nbsp;.github/copilot-instructions.md — Basis für das gesamte Repo
+      </div>
+      <div class="file-body">
+        <div class="file-explain">Diese Datei wird von Copilot immer mitgeladen — sie ist die Grundlage für alle Agenten-Rollen. Einmal korrekt ausfüllen, dann muss man den Stack nicht jedesmal neu erklären.</div>
+        <pre style="color:#c9d1d9;"><span class="c-comment"># Projekt-Kontext für GitHub Copilot</span>
+
+<span class="c-comment">## Stack</span>
+- Backend: Python 3.12, FastAPI, SQLAlchemy, Pydantic, Alembic
+- Datenbank: PostgreSQL (via Docker Compose)
+- Frontend: Jinja2 Templates, Tailwind CSS (CDN)
+- Qualität: Ruff (Linting + Formatting), pytest
+- Plattform: Windows, Docker Desktop
+
+<span class="c-comment">## Projektstruktur</span>
+- app/api/       → FastAPI-Routen (keine Businesslogik)
+- app/models/    → SQLAlchemy-Modelle
+- app/schemas/   → Pydantic-Schemas
+- app/services/  → Businesslogik
+- app/templates/ → Jinja2 HTML
+- docs/          → Konzepte, Plan, API-Beschreibung
+
+<span class="c-comment">## Konventionen</span>
+- Routen delegieren an Services — keine Logik in api/
+- Alle Schema-Änderungen via Alembic-Migration
+- Ruff-konformer Code, Typ-Hints überall</pre>
+      </div>
+    </div>
+
+    <!-- Rollen-Agenten -->
+    <div class="agent-grid">
+
+      <div class="agent-card agent-lead">
+        <div class="agent-header">
+          <div class="agent-icon">🧭</div>
+          <div>
+            <div class="agent-role">Lead Developer</div>
+            <div class="agent-subtitle">docs/agents/lead.md</div>
+          </div>
+        </div>
+        <div class="agent-body">
+          <div>
+            <div class="agent-section-label">Aufgabe im Copilot Chat</div>
+            <div class="agent-focus">Architektur reviewen, Umsetzungsplan erstellen, Technologie-Entscheide begründen, docs/ aktuell halten. Mit <code>@workspace #file:docs/agents/lead.md</code> aktivieren.</div>
+          </div>
+          <div>
+            <div class="agent-section-label">Inhalt docs/agents/lead.md</div>
+            <div class="prompt-box">Du agierst als <strong>Lead Developer</strong>. Deine Aufgabe ist es, Architektur-Entscheide zu treffen, den Umsetzungsplan in docs/plan.md zu erstellen und zu pflegen sowie den Code auf Einhaltung der Konventionen zu prüfen. Du implementierst keine Features — du planst, bewertest und koordinierst.</div>
+          </div>
+          <div>
+            <div class="agent-section-label">Typischer Prompt</div>
+            <div class="prompt-box" style="color:#a3e635; font-style:normal; font-size:11px;">@workspace #file:docs/agents/lead.md #file:docs/concept.md Lies die Anforderungen und erstelle einen strukturierten Umsetzungsplan als docs/plan.md</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="agent-card agent-backend">
+        <div class="agent-header">
+          <div class="agent-icon">⚙️</div>
+          <div>
+            <div class="agent-role">Backend Developer</div>
+            <div class="agent-subtitle">docs/agents/backend.md</div>
+          </div>
+        </div>
+        <div class="agent-body">
+          <div>
+            <div class="agent-section-label">Aufgabe im Copilot Chat</div>
+            <div class="agent-focus">FastAPI-Routen, SQLAlchemy-Modelle, Pydantic-Schemas, Services und Alembic-Migrationen implementieren. Schreibt keine Templates oder Frontend-Dateien.</div>
+          </div>
+          <div>
+            <div class="agent-section-label">Inhalt docs/agents/backend.md</div>
+            <div class="prompt-box">Du agierst als <strong>Backend Developer</strong>. Du implementierst FastAPI-Routen in app/api/, Datenbankmodelle in app/models/, Schemas in app/schemas/ und Businesslogik in app/services/. Routen enthalten keine Logik — sie rufen nur Services auf. Jede Schema-Änderung braucht eine Alembic-Migration.</div>
+          </div>
+          <div>
+            <div class="agent-section-label">Typischer Prompt</div>
+            <div class="prompt-box" style="color:#a3e635; font-style:normal; font-size:11px;">@workspace #file:docs/agents/backend.md #file:docs/plan.md Implementiere Schritt 2: das User-Modell mit CRUD-Endpunkten</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="agent-card agent-frontend">
+        <div class="agent-header">
+          <div class="agent-icon">🎨</div>
+          <div>
+            <div class="agent-role">Frontend Developer</div>
+            <div class="agent-subtitle">docs/agents/frontend.md</div>
+          </div>
+        </div>
+        <div class="agent-body">
+          <div>
+            <div class="agent-section-label">Aufgabe im Copilot Chat</div>
+            <div class="agent-focus">Jinja2-Templates mit Tailwind CSS erstellen. Formulare, Listen, Navigation, Feedback-Meldungen. Keine Backend-Dateien anfassen — nur templates/ und static/.</div>
+          </div>
+          <div>
+            <div class="agent-section-label">Inhalt docs/agents/frontend.md</div>
+            <div class="prompt-box">Du agierst als <strong>Frontend Developer</strong>. Du erstellst Jinja2-Templates in app/templates/ mit Tailwind CSS (via CDN). Prioritäten: klare Layouts, lesbare Formulare, konsistentes Design. Du änderst keine Backend-Dateien — du nutzt die Endpunkte aus docs/api.md.</div>
+          </div>
+          <div>
+            <div class="agent-section-label">Typischer Prompt</div>
+            <div class="prompt-box" style="color:#a3e635; font-style:normal; font-size:11px;">@workspace #file:docs/agents/frontend.md #file:docs/design.html Erstelle das Jinja2-Template für die Benutzerliste basierend auf dem Design-Mockup</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="agent-card agent-qa">
+        <div class="agent-header">
+          <div class="agent-icon">🧪</div>
+          <div>
+            <div class="agent-role">Tester / DevOps / QA</div>
+            <div class="agent-subtitle">docs/agents/qa.md</div>
+          </div>
+        </div>
+        <div class="agent-body">
+          <div>
+            <div class="agent-section-label">Aufgabe im Copilot Chat</div>
+            <div class="agent-focus">pytest-Tests schreiben, Docker-Konfiguration pflegen, GitHub Actions einrichten, Ruff-Probleme beheben. Kein Feature ist fertig ohne Tests.</div>
+          </div>
+          <div>
+            <div class="agent-section-label">Inhalt docs/agents/qa.md</div>
+            <div class="prompt-box">Du agierst als <strong>Tester und DevOps Engineer</strong>. Für jedes Feature schreibst du pytest-Tests in tests/ — Unit-Tests für Services, Integration-Tests für API-Routen. Du pflegst docker-compose.yml, Dockerfile und GitHub Actions Workflows. Kein Feature gilt ohne Tests als abgeschlossen.</div>
+          </div>
+          <div>
+            <div class="agent-section-label">Typischer Prompt</div>
+            <div class="prompt-box" style="color:#a3e635; font-style:normal; font-size:11px;">@workspace #file:docs/agents/qa.md Schreibe pytest-Tests für den neuen User-Service in app/services/user_service.py</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="agent-card agent-sec agent-full">
+        <div class="agent-header">
+          <div class="agent-icon">🔐</div>
+          <div>
+            <div class="agent-role">Security Engineer</div>
+            <div class="agent-subtitle">docs/agents/security.md</div>
+          </div>
+        </div>
+        <div class="agent-body" style="display:grid; grid-template-columns:1fr 1fr; gap:14px;">
+          <div style="display:flex; flex-direction:column; gap:10px;">
+            <div>
+              <div class="agent-section-label">Aufgabe im Copilot Chat</div>
+              <div class="agent-focus">Code-Review aus reiner Sicherheitsperspektive. Prüft OWASP Top 10, sucht nach exponierten Secrets, unsicheren Inputs und fehlender Authentifizierung. Empfiehlt sichere Alternativen mit Begründung.</div>
+            </div>
+            <div>
+              <div class="agent-section-label">Prüft insbesondere</div>
+              <div class="area-tags" style="margin-top:4px;">
+                <span class="area-tag">SQL Injection</span>
+                <span class="area-tag">XSS</span>
+                <span class="area-tag">Secrets im Code</span>
+                <span class="area-tag">Auth &amp; Permissions</span>
+                <span class="area-tag">Input-Validierung</span>
+                <span class="area-tag">CORS</span>
+                <span class="area-tag">CVEs in Dependencies</span>
+                <span class="area-tag">Fehler-Responses</span>
+              </div>
+            </div>
+          </div>
+          <div style="display:flex; flex-direction:column; gap:10px;">
+            <div>
+              <div class="agent-section-label">Inhalt docs/agents/security.md</div>
+              <div class="prompt-box">Du agierst als <strong>Security Engineer</strong>. Du reviewst Code ausschliesslich auf Sicherheitsprobleme: (1) User-Inputs nie direkt in SQL/Shell? (2) Secrets nur in .env, nie im Code? (3) Endpunkte mit Auth geschützt? (4) XSS-Risiken in Templates? (5) Fehlermeldungen ohne interne Details? Bei jedem Fund: Risiko erklären und sichere Alternative zeigen.</div>
+            </div>
+            <div>
+              <div class="agent-section-label">Typischer Prompt</div>
+              <div class="prompt-box" style="color:#a3e635; font-style:normal; font-size:11px;">@workspace #file:docs/agents/security.md Reviewe app/api/users.py und app/services/user_service.py auf Sicherheitsprobleme</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="callout callout-tip" style="margin-top:14px;">
+      <span class="callout-icon">🗂️</span>
+      <div>
+        <strong>Setup:</strong> Ordner <code>docs/agents/</code> anlegen, für jede Rolle eine <code>.md</code>-Datei mit den Instruktionen erstellen. Im Copilot Chat dann mit <code>#file:docs/agents/backend.md</code> referenzieren — fertig. Die <code>.github/copilot-instructions.md</code> lädt Copilot immer automatisch mit.
+      </div>
+    </div>
+
+  </div>
+
+  <hr class="divider">
+
+  <!-- ══════════════════════════════════════════════ -->
+  <!-- KURZÜBERSICHT -->
+  <!-- ══════════════════════════════════════════════ -->
+  <div style="margin-bottom: 16px;">
+    <div style="font-size:15px; font-weight:700; color:#f0f6fc; margin-bottom:14px;">Kurzübersicht — Alle Tools auf einen Blick</div>
+    <div class="summary-grid">
+      <a class="sum-item sum-gray" href="https://code.visualstudio.com/" target="_blank">
+        <div class="sum-name">VS Code</div>
+        <div class="sum-role">Editor</div>
+        <div class="sum-dl">code.visualstudio.com</div>
+      </a>
+      <a class="sum-item sum-gray" href="https://git-scm.com/download/win" target="_blank">
+        <div class="sum-name">Git für Windows</div>
+        <div class="sum-role">Versionsverwaltung</div>
+        <div class="sum-dl">git-scm.com/download/win</div>
+      </a>
+      <a class="sum-item sum-gray" href="https://github.com/" target="_blank">
+        <div class="sum-name">GitHub</div>
+        <div class="sum-role">Remote &amp; Backup</div>
+        <div class="sum-dl">github.com</div>
+      </a>
+      <a class="sum-item sum-gray" href="https://github.com/features/copilot" target="_blank">
+        <div class="sum-name">GitHub Copilot</div>
+        <div class="sum-role">KI-Assistent</div>
+        <div class="sum-dl">github.com/features/copilot</div>
+      </a>
+      <a class="sum-item sum-gray" href="https://www.docker.com/products/docker-desktop/" target="_blank">
+        <div class="sum-name">Docker Desktop</div>
+        <div class="sum-role">Container-Runtime</div>
+        <div class="sum-dl">docker.com</div>
+      </a>
+      <a class="sum-item sum-blue" href="https://www.python.org/downloads/windows/" target="_blank">
+        <div class="sum-name">Python</div>
+        <div class="sum-role">Programmiersprache</div>
+        <div class="sum-dl">python.org/downloads/windows</div>
+      </a>
+      <a class="sum-item sum-blue" href="https://fastapi.tiangolo.com/" target="_blank">
+        <div class="sum-name">FastAPI</div>
+        <div class="sum-role">Web-Framework</div>
+        <div class="sum-dl">pip install fastapi[standard]</div>
+      </a>
+      <a class="sum-item sum-blue" href="https://www.sqlalchemy.org/" target="_blank">
+        <div class="sum-name">SQLAlchemy</div>
+        <div class="sum-role">ORM / DB-Zugriff</div>
+        <div class="sum-dl">pip install sqlalchemy</div>
+      </a>
+      <a class="sum-item sum-blue" href="https://alembic.sqlalchemy.org/" target="_blank">
+        <div class="sum-name">Alembic</div>
+        <div class="sum-role">DB-Migrationen</div>
+        <div class="sum-dl">pip install alembic</div>
+      </a>
+      <a class="sum-item sum-blue" href="https://docs.pydantic.dev/" target="_blank">
+        <div class="sum-name">Pydantic</div>
+        <div class="sum-role">Validierung</div>
+        <div class="sum-dl">mit FastAPI enthalten</div>
+      </a>
+      <a class="sum-item sum-purple" href="https://hub.docker.com/_/postgres" target="_blank">
+        <div class="sum-name">PostgreSQL</div>
+        <div class="sum-role">Datenbank</div>
+        <div class="sum-dl">via Docker Compose</div>
+      </a>
+      <a class="sum-item sum-purple" href="https://dbeaver.io/download/" target="_blank">
+        <div class="sum-name">DBeaver</div>
+        <div class="sum-role">DB-Admin (optional)</div>
+        <div class="sum-dl">dbeaver.io/download</div>
+      </a>
+      <a class="sum-item sum-purple" href="https://hub.docker.com/_/nginx" target="_blank">
+        <div class="sum-name">nginx</div>
+        <div class="sum-role">Reverse Proxy</div>
+        <div class="sum-dl">via Docker Compose</div>
+      </a>
+      <a class="sum-item sum-green" href="https://jinja.palletsprojects.com/" target="_blank">
+        <div class="sum-name">Jinja2</div>
+        <div class="sum-role">Template Engine</div>
+        <div class="sum-dl">pip install jinja2</div>
+      </a>
+      <a class="sum-item sum-green" href="https://tailwindcss.com/" target="_blank">
+        <div class="sum-name">Tailwind CSS</div>
+        <div class="sum-role">Styling</div>
+        <div class="sum-dl">via CDN (kein npm nötig)</div>
+      </a>
+      <a class="sum-item sum-orange" href="https://docs.astral.sh/ruff/" target="_blank">
+        <div class="sum-name">Ruff</div>
+        <div class="sum-role">Linting &amp; Formatting</div>
+        <div class="sum-dl">pip install ruff</div>
+      </a>
+      <a class="sum-item sum-orange" href="https://docs.pytest.org/" target="_blank">
+        <div class="sum-name">pytest</div>
+        <div class="sum-role">Automatische Tests</div>
+        <div class="sum-dl">pip install pytest</div>
+      </a>
+      <a class="sum-item sum-teal" href="https://react.dev/" target="_blank">
+        <div class="sum-name">React</div>
+        <div class="sum-role">Frontend (optional)</div>
+        <div class="sum-dl">react.dev</div>
+      </a>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>

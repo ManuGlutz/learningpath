@@ -1,0 +1,1067 @@
+<!DOCTYPE html>
+<html lang="de" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Design-System – UI-Referenz (Glutz Style)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            glutz: {
+              navy:        '#0d2351',
+              'navy-700':  '#162c62',
+              'navy-600':  '#1e3a7a',
+              'navy-400':  '#2a4ea6',
+              'navy-100':  '#e8edf7',
+              'navy-50':   '#f2f4fb',
+              red:         '#e8442a',
+              green:       '#00cc8e',
+              blue:        '#1a35d0',
+              purple:      '#8c44c8',
+              cyan:        '#00c8d7',
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    /* Scrollbar styling */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #f1f1f1; }
+    ::-webkit-scrollbar-thumb { background: #0d2351; border-radius: 4px; }
+
+    /* Nav anchor offset */
+    section { scroll-margin-top: 72px; }
+
+    /* Demo frame */
+    .demo-frame { background: #f8f9fc; border: 1px solid #e2e8f0; border-radius: 12px; overflow: hidden; }
+  </style>
+</head>
+<body class="font-sans bg-white text-glutz-navy antialiased">
+
+<!-- ============================================================
+     TOP STICKY NAV – Design System TOC
+     ============================================================ -->
+<header class="sticky top-0 z-50 bg-glutz-navy shadow-lg">
+  <div class="max-w-7xl mx-auto px-6 flex items-center justify-between h-16">
+    <!-- Logo area -->
+    <div class="flex items-center gap-3">
+      <span class="text-white text-2xl font-black tracking-tight leading-none">Glutz</span>
+      <span class="text-glutz-cyan text-xs font-medium uppercase tracking-widest mt-0.5">Design System</span>
+    </div>
+    <!-- TOC Navigation -->
+    <nav class="hidden md:flex items-center gap-1 text-xs font-medium">
+      <a href="#colors"     class="text-glutz-navy-100 hover:text-glutz-cyan px-3 py-1.5 rounded transition-colors">Farben</a>
+      <a href="#typography" class="text-glutz-navy-100 hover:text-glutz-cyan px-3 py-1.5 rounded transition-colors">Typografie</a>
+      <a href="#login"      class="text-glutz-navy-100 hover:text-glutz-cyan px-3 py-1.5 rounded transition-colors">Login</a>
+      <a href="#dashboard"  class="text-glutz-navy-100 hover:text-glutz-cyan px-3 py-1.5 rounded transition-colors">Dashboard</a>
+      <a href="#form-wizard" class="text-glutz-navy-100 hover:text-glutz-cyan px-3 py-1.5 rounded transition-colors">Formular</a>
+      <a href="#positions"  class="text-glutz-navy-100 hover:text-glutz-cyan px-3 py-1.5 rounded transition-colors">Positionen</a>
+      <a href="#internal"   class="text-glutz-navy-100 hover:text-glutz-cyan px-3 py-1.5 rounded transition-colors">Intern</a>
+      <a href="#admin"      class="text-glutz-navy-100 hover:text-glutz-cyan px-3 py-1.5 rounded transition-colors">Admin</a>
+      <a href="#components" class="text-glutz-navy-100 hover:text-glutz-cyan px-3 py-1.5 rounded transition-colors">Komponenten</a>
+    </nav>
+    <span class="text-white/40 text-xs">Referenz v1.0</span>
+  </div>
+</header>
+
+<main class="max-w-7xl mx-auto px-6 py-12 space-y-24">
+
+  <!-- ============================================================
+       HERO / INTRO
+       ============================================================ -->
+  <div class="text-center pt-4">
+    <p class="text-glutz-cyan text-sm font-semibold uppercase tracking-widest mb-3">B2B Webtool – Design-System</p>
+    <h1 class="text-5xl font-black text-glutz-navy leading-tight mb-4">Business-Anwendung</h1>
+    <p class="text-slate-500 text-lg max-w-2xl mx-auto">Visuelles Designsystem auf Basis der Glutz-Markenfarben, umgesetzt mit Tailwind CSS für professionelle interne und externe B2B-Webanwendungen.</p>
+    <div class="mt-6 flex items-center justify-center gap-3">
+      <span class="inline-flex items-center gap-1.5 bg-glutz-navy-50 text-glutz-navy text-xs font-medium px-3 py-1.5 rounded-full">
+        <span class="w-2 h-2 rounded-full bg-glutz-green"></span>Tailwind CSS
+      </span>
+      <span class="inline-flex items-center gap-1.5 bg-glutz-navy-50 text-glutz-navy text-xs font-medium px-3 py-1.5 rounded-full">
+        <span class="w-2 h-2 rounded-full bg-glutz-blue"></span>Glutz Brand Colors
+      </span>
+      <span class="inline-flex items-center gap-1.5 bg-glutz-navy-50 text-glutz-navy text-xs font-medium px-3 py-1.5 rounded-full">
+        <span class="w-2 h-2 rounded-full bg-glutz-cyan"></span>B2B Modern
+      </span>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       1. COLOR PALETTE
+       ============================================================ -->
+  <section id="colors">
+    <div class="mb-8">
+      <p class="text-glutz-cyan text-xs font-bold uppercase tracking-widest mb-1">01</p>
+      <h2 class="text-3xl font-black text-glutz-navy">Farbpalette</h2>
+      <p class="text-slate-500 mt-1">Alle Farben direkt von www.glutz.com abgeleitet.</p>
+    </div>
+
+    <!-- Primary + Shades -->
+    <div class="mb-8">
+      <h3 class="text-sm font-semibold text-slate-500 uppercase tracking-wider mb-3">Primärfarbe – Glutz Navy</h3>
+      <div class="flex rounded-xl overflow-hidden h-20 shadow-sm">
+        <div class="flex-1 bg-[#0d2351] flex flex-col justify-end p-2"><span class="text-[10px] text-white font-mono">#0d2351</span><span class="text-[10px] text-white/60">Navy</span></div>
+        <div class="flex-1 bg-[#162c62] flex flex-col justify-end p-2"><span class="text-[10px] text-white font-mono">#162c62</span></div>
+        <div class="flex-1 bg-[#1e3a7a] flex flex-col justify-end p-2"><span class="text-[10px] text-white font-mono">#1e3a7a</span></div>
+        <div class="flex-1 bg-[#2a4ea6] flex flex-col justify-end p-2"><span class="text-[10px] text-white font-mono">#2a4ea6</span></div>
+        <div class="flex-1 bg-[#4a6ec8] flex flex-col justify-end p-2"><span class="text-[10px] text-white font-mono">#4a6ec8</span></div>
+        <div class="flex-1 bg-[#92aae0] flex flex-col justify-end p-2"><span class="text-[10px] text-slate-700 font-mono">#92aae0</span></div>
+        <div class="flex-1 bg-[#c8d5f0] flex flex-col justify-end p-2"><span class="text-[10px] text-slate-600 font-mono">#c8d5f0</span></div>
+        <div class="flex-1 bg-[#e8edf7] flex flex-col justify-end p-2"><span class="text-[10px] text-slate-600 font-mono">#e8edf7</span></div>
+        <div class="flex-1 bg-[#f2f4fb] flex flex-col justify-end p-2"><span class="text-[10px] text-slate-500 font-mono">#f2f4fb</span></div>
+      </div>
+    </div>
+
+    <!-- Accent Colors -->
+    <div class="mb-8">
+      <h3 class="text-sm font-semibold text-slate-500 uppercase tracking-wider mb-3">Akzentfarben – Glutz Brand</h3>
+      <div class="grid grid-cols-2 md:grid-cols-5 gap-4">
+        <div class="rounded-xl overflow-hidden shadow-sm">
+          <div class="h-20 bg-[#00cc8e]"></div>
+          <div class="p-3 bg-white border border-t-0 border-slate-100 rounded-b-xl">
+            <p class="font-semibold text-glutz-navy text-sm">Glutz Green</p>
+            <p class="text-slate-400 font-mono text-xs">#00cc8e</p>
+            <p class="text-slate-500 text-xs mt-1">Abgeschlossen, Erfolg</p>
+          </div>
+        </div>
+        <div class="rounded-xl overflow-hidden shadow-sm">
+          <div class="h-20 bg-[#1a35d0]"></div>
+          <div class="p-3 bg-white border border-t-0 border-slate-100 rounded-b-xl">
+            <p class="font-semibold text-glutz-navy text-sm">Glutz Blue</p>
+            <p class="text-slate-400 font-mono text-xs">#1a35d0</p>
+            <p class="text-slate-500 text-xs mt-1">Info, In Bearbeitung</p>
+          </div>
+        </div>
+        <div class="rounded-xl overflow-hidden shadow-sm">
+          <div class="h-20 bg-[#8c44c8]"></div>
+          <div class="p-3 bg-white border border-t-0 border-slate-100 rounded-b-xl">
+            <p class="font-semibold text-glutz-navy text-sm">Glutz Purple</p>
+            <p class="text-slate-400 font-mono text-xs">#8c44c8</p>
+            <p class="text-slate-500 text-xs mt-1">In Prüfung</p>
+          </div>
+        </div>
+        <div class="rounded-xl overflow-hidden shadow-sm">
+          <div class="h-20 bg-[#00c8d7]"></div>
+          <div class="p-3 bg-white border border-t-0 border-slate-100 rounded-b-xl">
+            <p class="font-semibold text-glutz-navy text-sm">Glutz Cyan</p>
+            <p class="text-slate-400 font-mono text-xs">#00c8d7</p>
+            <p class="text-slate-500 text-xs mt-1">Highlight, Primär-CTA</p>
+          </div>
+        </div>
+        <div class="rounded-xl overflow-hidden shadow-sm">
+          <div class="h-20 bg-[#e8442a]"></div>
+          <div class="p-3 bg-white border border-t-0 border-slate-100 rounded-b-xl">
+            <p class="font-semibold text-glutz-navy text-sm">Glutz Red</p>
+            <p class="text-slate-400 font-mono text-xs">#e8442a</p>
+            <p class="text-slate-500 text-xs mt-1">Fehler, Warnung</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Neutral / UI -->
+    <div>
+      <h3 class="text-sm font-semibold text-slate-500 uppercase tracking-wider mb-3">Neutrale UI-Farben</h3>
+      <div class="grid grid-cols-4 md:grid-cols-8 gap-3">
+        <div class="text-center"><div class="h-10 rounded-lg bg-white border border-slate-200 mb-1"></div><span class="text-[11px] text-slate-400 font-mono">#ffffff</span></div>
+        <div class="text-center"><div class="h-10 rounded-lg bg-slate-50 mb-1"></div><span class="text-[11px] text-slate-400 font-mono">#f8fafc</span></div>
+        <div class="text-center"><div class="h-10 rounded-lg bg-slate-100 mb-1"></div><span class="text-[11px] text-slate-400 font-mono">#f1f5f9</span></div>
+        <div class="text-center"><div class="h-10 rounded-lg bg-slate-200 mb-1"></div><span class="text-[11px] text-slate-400 font-mono">#e2e8f0</span></div>
+        <div class="text-center"><div class="h-10 rounded-lg bg-slate-300 mb-1"></div><span class="text-[11px] text-slate-400 font-mono">#cbd5e1</span></div>
+        <div class="text-center"><div class="h-10 rounded-lg bg-slate-400 mb-1"></div><span class="text-[11px] text-slate-400 font-mono">#94a3b8</span></div>
+        <div class="text-center"><div class="h-10 rounded-lg bg-slate-600 mb-1"></div><span class="text-[11px] text-slate-400 font-mono">#475569</span></div>
+        <div class="text-center"><div class="h-10 rounded-lg bg-slate-800 mb-1"></div><span class="text-[11px] text-slate-400 font-mono">#1e293b</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       2. TYPOGRAPHY
+       ============================================================ -->
+  <section id="typography">
+    <div class="mb-8">
+      <p class="text-glutz-cyan text-xs font-bold uppercase tracking-widest mb-1">02</p>
+      <h2 class="text-3xl font-black text-glutz-navy">Typografie</h2>
+      <p class="text-slate-500 mt-1">Schriftfamilie: <strong>Inter</strong> – klar, modern, ideal für B2B-Dashboards.</p>
+    </div>
+    <div class="demo-frame p-8 space-y-6">
+      <div class="border-b border-slate-100 pb-6">
+        <p class="text-xs text-slate-400 mb-2 font-mono">text-4xl font-black – Seitenüberschrift</p>
+        <h1 class="text-4xl font-black text-glutz-navy">Anwendungstitel</h1>
+      </div>
+      <div class="border-b border-slate-100 pb-6">
+        <p class="text-xs text-slate-400 mb-2 font-mono">text-2xl font-bold – Abschnittsüberschrift</p>
+        <h2 class="text-2xl font-bold text-glutz-navy">Offene Vorgänge</h2>
+      </div>
+      <div class="border-b border-slate-100 pb-6">
+        <p class="text-xs text-slate-400 mb-2 font-mono">text-lg font-semibold – Kacheltitel</p>
+        <h3 class="text-lg font-semibold text-glutz-navy">VRG-2026-0042 · Kunde: Beispiel AG</h3>
+      </div>
+      <div class="border-b border-slate-100 pb-6">
+        <p class="text-xs text-slate-400 mb-2 font-mono">text-sm font-medium – Label / Feldbezeichnung</p>
+        <p class="text-sm font-medium text-glutz-navy">Kategorie</p>
+      </div>
+      <div class="border-b border-slate-100 pb-6">
+        <p class="text-xs text-slate-400 mb-2 font-mono">text-sm text-slate-600 – Fliesstext</p>
+        <p class="text-sm text-slate-600">Der Vorgang wurde am 14.03.2026 erstellt und befindet sich aktuell in Bearbeitung. Bitte prüfen Sie die Angaben und ergänzen Sie die fehlenden Informationen.</p>
+      </div>
+      <div>
+        <p class="text-xs text-slate-400 mb-2 font-mono">text-xs text-slate-400 – Metainfo / Timestamp</p>
+        <p class="text-xs text-slate-400">Erstellt am 18.03.2026 um 09:14 Uhr – Sandra Meier (Glutz AG)</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       3. LOGIN PAGE
+       ============================================================ -->
+  <section id="login">
+    <div class="mb-8">
+      <p class="text-glutz-cyan text-xs font-bold uppercase tracking-widest mb-1">03</p>
+      <h2 class="text-3xl font-black text-glutz-navy">Login-Seite</h2>
+      <p class="text-slate-500 mt-1">Einstieg für Kunden, Mitarbeiter und interne Bearbeiter.</p>
+    </div>
+    <div class="demo-frame overflow-hidden">
+      <div class="flex h-[520px]">
+        <!-- Left panel - brand -->
+        <div class="w-2/5 bg-glutz-navy flex flex-col justify-between p-10">
+          <div>
+            <span class="text-white text-3xl font-black tracking-tight">Glutz</span>
+            <p class="text-glutz-cyan text-xs font-semibold uppercase tracking-widest mt-0.5">Access Since 1863</p>
+          </div>
+          <div>
+            <h2 class="text-white text-2xl font-bold leading-snug mb-3">Glutz Portal</h2>
+            <p class="text-white/50 text-sm leading-relaxed">Verwalten Sie Ihre Anfragen, verfolgen Sie den Bearbeitungsstatus und kommunizieren Sie direkt mit unserem Team.</p>
+          </div>
+          <div class="flex gap-2">
+            <span class="w-8 h-1 rounded-full bg-glutz-cyan"></span>
+            <span class="w-2 h-1 rounded-full bg-white/20"></span>
+            <span class="w-2 h-1 rounded-full bg-white/20"></span>
+          </div>
+        </div>
+        <!-- Right panel - form -->
+        <div class="flex-1 bg-white flex items-center justify-center p-10">
+          <div class="w-full max-w-sm">
+            <h1 class="text-2xl font-bold text-glutz-navy mb-1">Anmelden</h1>
+            <p class="text-slate-500 text-sm mb-8">Bitte melden Sie sich mit Ihren Zugangsdaten an.</p>
+            <div class="space-y-4">
+              <div>
+                <label class="block text-xs font-semibold text-glutz-navy mb-1.5 uppercase tracking-wide">E-Mail-Adresse</label>
+                <div class="flex items-center border border-slate-200 rounded-lg bg-slate-50 px-3 py-2.5 focus-within:border-glutz-navy focus-within:bg-white transition-colors">
+                  <svg class="w-4 h-4 text-slate-400 mr-2 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 12a4 4 0 10-8 0 4 4 0 008 0zm0 0v1.5a2.5 2.5 0 005 0V12a9 9 0 10-9 9m4.5-1.206a8.959 8.959 0 01-4.5 1.207"/></svg>
+                  <input type="email" placeholder="name@firma.ch" class="bg-transparent text-sm text-glutz-navy placeholder-slate-400 outline-none flex-1" value="m.mustermann@example.ch" readonly />
+                </div>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-glutz-navy mb-1.5 uppercase tracking-wide">Passwort</label>
+                <div class="flex items-center border border-slate-200 rounded-lg bg-slate-50 px-3 py-2.5">
+                  <svg class="w-4 h-4 text-slate-400 mr-2 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+                  <input type="password" placeholder="••••••••" class="bg-transparent text-sm text-glutz-navy placeholder-slate-400 outline-none flex-1" value="password" readonly />
+                </div>
+              </div>
+              <div class="flex items-center justify-between text-xs">
+                <label class="flex items-center gap-2 text-slate-600 cursor-pointer">
+                  <span class="w-4 h-4 border-2 border-glutz-navy rounded flex items-center justify-center bg-glutz-navy">
+                    <svg class="w-2.5 h-2.5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/></svg>
+                  </span>Angemeldet bleiben
+                </label>
+                <a href="#" class="text-glutz-navy font-medium hover:text-glutz-cyan transition-colors">Passwort vergessen?</a>
+              </div>
+              <button class="w-full bg-glutz-navy text-white font-semibold text-sm py-3 rounded-lg hover:bg-glutz-navy-600 transition-colors mt-2">
+                Anmelden
+              </button>
+            </div>
+            <p class="text-center text-xs text-slate-400 mt-6">© 2026 Glutz AG</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       4. DASHBOARD
+       ============================================================ -->
+  <section id="dashboard">
+    <div class="mb-8">
+      <p class="text-glutz-cyan text-xs font-bold uppercase tracking-widest mb-1">04</p>
+      <h2 class="text-3xl font-black text-glutz-navy">Dashboard</h2>
+      <p class="text-slate-500 mt-1">Übersicht für Kunden und interne Benutzer nach dem Login.</p>
+    </div>
+    <div class="demo-frame">
+      <div class="flex h-[600px]">
+        <!-- Sidebar -->
+        <aside class="w-56 bg-glutz-navy flex flex-col flex-shrink-0">
+          <div class="px-5 py-5 border-b border-white/10">
+            <span class="text-white font-black text-xl">Glutz</span>
+            <p class="text-glutz-cyan text-[10px] font-semibold uppercase tracking-widest">Portal</p>
+          </div>
+          <nav class="flex-1 px-3 py-4 space-y-0.5">
+            <!-- Active item -->
+            <a href="#" class="flex items-center gap-3 px-3 py-2.5 rounded-lg bg-white/10 text-white text-sm font-medium">
+              <svg class="w-4 h-4 text-glutz-cyan" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+              Dashboard
+            </a>
+            <a href="#" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-white/60 hover:text-white hover:bg-white/5 text-sm transition-colors">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
+              Meine Vorgänge
+              <span class="ml-auto bg-glutz-red text-white text-[10px] font-bold px-1.5 py-0.5 rounded-full">3</span>
+            </a>
+            <a href="#" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-white/60 hover:text-white hover:bg-white/5 text-sm transition-colors">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+              Neuer Vorgang
+            </a>
+            <a href="#" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-white/60 hover:text-white hover:bg-white/5 text-sm transition-colors">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4"/></svg>
+              Archiv
+            </a>
+            <div class="pt-4 mt-4 border-t border-white/10">
+              <a href="#" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-white/60 hover:text-white hover:bg-white/5 text-sm transition-colors">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                Admin
+              </a>
+            </div>
+          </nav>
+          <div class="p-4 border-t border-white/10">
+            <div class="flex items-center gap-2">
+              <div class="w-8 h-8 rounded-full bg-glutz-cyan/20 flex items-center justify-center">
+                <span class="text-glutz-cyan text-xs font-bold">MM</span>
+              </div>
+              <div>
+                <p class="text-white text-xs font-medium">M. Mustermann</p>
+                <p class="text-white/40 text-[10px]">Beispiel AG</p>
+              </div>
+            </div>
+          </div>
+        </aside>
+
+        <!-- Main content -->
+        <div class="flex-1 bg-slate-50 overflow-auto">
+          <!-- Top bar -->
+          <div class="bg-white border-b border-slate-100 px-6 py-3.5 flex items-center justify-between">
+            <div>
+              <h1 class="text-base font-bold text-glutz-navy">Dashboard</h1>
+              <p class="text-xs text-slate-400">Willkommen zurück, Max. Stand: 18.03.2026</p>
+            </div>
+            <button class="bg-glutz-navy text-white text-xs font-semibold px-4 py-2 rounded-lg flex items-center gap-1.5 hover:bg-glutz-navy-600 transition-colors">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 4v16m8-8H4"/></svg>
+              Neuer Vorgang
+            </button>
+          </div>
+
+          <div class="p-6">
+            <!-- KPI Cards -->
+            <div class="grid grid-cols-4 gap-4 mb-6">
+              <div class="bg-white rounded-xl p-4 border border-slate-100 shadow-sm">
+                <div class="flex items-center justify-between mb-3">
+                  <span class="text-xs font-semibold text-slate-500 uppercase tracking-wide">Offen</span>
+                  <span class="w-8 h-8 rounded-lg bg-glutz-navy-50 flex items-center justify-center">
+                    <svg class="w-4 h-4 text-glutz-navy" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+                  </span>
+                </div>
+                <p class="text-3xl font-black text-glutz-navy">7</p>
+                <p class="text-xs text-slate-400 mt-1">Aktive Fälle</p>
+              </div>
+              <div class="bg-white rounded-xl p-4 border border-slate-100 shadow-sm">
+                <div class="flex items-center justify-between mb-3">
+                  <span class="text-xs font-semibold text-slate-500 uppercase tracking-wide">Feedback</span>
+                  <span class="w-8 h-8 rounded-lg bg-amber-50 flex items-center justify-center">
+                    <svg class="w-4 h-4 text-amber-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                  </span>
+                </div>
+                <p class="text-3xl font-black text-amber-500">3</p>
+                <p class="text-xs text-slate-400 mt-1">Antwort ausstehend</p>
+              </div>
+              <div class="bg-white rounded-xl p-4 border border-slate-100 shadow-sm">
+                <div class="flex items-center justify-between mb-3">
+                  <span class="text-xs font-semibold text-slate-500 uppercase tracking-wide">In Bearbeitung</span>
+                  <span class="w-8 h-8 rounded-lg bg-blue-50 flex items-center justify-center">
+                    <svg class="w-4 h-4 text-glutz-blue" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/></svg>
+                  </span>
+                </div>
+                <p class="text-3xl font-black text-glutz-blue">2</p>
+                <p class="text-xs text-slate-400 mt-1">Positionen aktiv</p>
+              </div>
+              <div class="bg-white rounded-xl p-4 border border-slate-100 shadow-sm">
+                <div class="flex items-center justify-between mb-3">
+                  <span class="text-xs font-semibold text-slate-500 uppercase tracking-wide">Abgeschlossen</span>
+                  <span class="w-8 h-8 rounded-lg bg-emerald-50 flex items-center justify-center">
+                    <svg class="w-4 h-4 text-glutz-green" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                  </span>
+                </div>
+                <p class="text-3xl font-black text-glutz-green">24</p>
+                <p class="text-xs text-slate-400 mt-1">Dieses Jahr</p>
+              </div>
+            </div>
+
+            <!-- Cases Table -->
+            <div class="bg-white rounded-xl border border-slate-100 shadow-sm overflow-hidden">
+              <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
+                <h2 class="text-sm font-bold text-glutz-navy">Offene Vorgänge</h2>
+                <div class="flex items-center gap-2">
+                  <input type="text" placeholder="Suchen…" class="text-xs border border-slate-200 rounded-lg px-3 py-1.5 focus:border-glutz-navy outline-none w-36" />
+                </div>
+              </div>
+              <table class="w-full text-sm">
+                <thead class="bg-slate-50 border-b border-slate-100">
+                  <tr>
+                    <th class="text-left px-5 py-3 text-xs font-semibold text-slate-500 uppercase tracking-wide">Vorgangs-Nr.</th>
+                    <th class="text-left px-4 py-3 text-xs font-semibold text-slate-500 uppercase tracking-wide">Erstellt</th>
+                    <th class="text-left px-4 py-3 text-xs font-semibold text-slate-500 uppercase tracking-wide">Positionen</th>
+                    <th class="text-left px-4 py-3 text-xs font-semibold text-slate-500 uppercase tracking-wide">Status</th>
+                    <th class="text-left px-4 py-3 text-xs font-semibold text-slate-500 uppercase tracking-wide">Grund</th>
+                    <th class="px-4 py-3"></th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-50">
+                  <tr class="hover:bg-slate-50/50 transition-colors">
+                    <td class="px-5 py-3.5"><span class="font-bold text-glutz-navy">VRG-2026-0047</span></td>
+                    <td class="px-4 py-3.5 text-slate-500 text-xs">15.03.2026</td>
+                    <td class="px-4 py-3.5 text-slate-600">3</td>
+                    <td class="px-4 py-3.5"><span class="inline-flex items-center gap-1 bg-amber-50 text-amber-700 text-xs font-semibold px-2.5 py-1 rounded-full"><span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>Feedback erforderlich</span></td>
+                    <td class="px-4 py-3.5 text-slate-500 text-xs">Mangel / Reklamation</td>
+                    <td class="px-4 py-3.5 text-right"><a href="#" class="text-glutz-navy text-xs font-medium hover:text-glutz-cyan">Öffnen →</a></td>
+                  </tr>
+                  <tr class="hover:bg-slate-50/50 transition-colors">
+                    <td class="px-5 py-3.5"><span class="font-bold text-glutz-navy">VRG-2026-0044</span></td>
+                    <td class="px-4 py-3.5 text-slate-500 text-xs">10.03.2026</td>
+                    <td class="px-4 py-3.5 text-slate-600">1</td>
+                    <td class="px-4 py-3.5"><span class="inline-flex items-center gap-1 bg-blue-50 text-blue-700 text-xs font-semibold px-2.5 py-1 rounded-full"><span class="w-1.5 h-1.5 rounded-full bg-glutz-blue"></span>In Bearbeitung</span></td>
+                    <td class="px-4 py-3.5 text-slate-500 text-xs">Serviceauftrag</td>
+                    <td class="px-4 py-3.5 text-right"><a href="#" class="text-glutz-navy text-xs font-medium hover:text-glutz-cyan">Öffnen →</a></td>
+                  </tr>
+                  <tr class="hover:bg-slate-50/50 transition-colors">
+                    <td class="px-5 py-3.5"><span class="font-bold text-glutz-navy">VRG-2026-0039</span></td>
+                    <td class="px-4 py-3.5 text-slate-500 text-xs">02.03.2026</td>
+                    <td class="px-4 py-3.5 text-slate-600">2</td>
+                    <td class="px-4 py-3.5"><span class="inline-flex items-center gap-1 bg-[#0d2351]/10 text-glutz-navy text-xs font-semibold px-2.5 py-1 rounded-full"><span class="w-1.5 h-1.5 rounded-full bg-glutz-navy"></span>Eingang ausstehend</span></td>
+                    <td class="px-4 py-3.5 text-slate-500 text-xs">Falschlieferung</td>
+                    <td class="px-4 py-3.5 text-right"><a href="#" class="text-glutz-navy text-xs font-medium hover:text-glutz-cyan">Öffnen →</a></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       5. FORMULAR-WIZARD (Kopfdaten)
+       ============================================================ -->
+  <section id="form-wizard">
+    <div class="mb-8">
+      <p class="text-glutz-cyan text-xs font-bold uppercase tracking-widest mb-1">05</p>
+      <h2 class="text-3xl font-black text-glutz-navy">Formular-Wizard – Kopfdaten</h2>
+      <p class="text-slate-500 mt-1">Wizard-Schritt 1: Allgemeine Angaben zum Vorgang.</p>
+    </div>
+    <div class="demo-frame bg-white">
+      <!-- Wizard Steps Bar -->
+      <div class="bg-glutz-navy px-8 py-5">
+        <div class="flex items-center gap-0">
+          <div class="flex items-center">
+            <span class="w-7 h-7 rounded-full bg-glutz-cyan text-glutz-navy text-xs font-black flex items-center justify-center">1</span>
+            <span class="text-white text-xs font-semibold ml-2">Allgemeine Angaben</span>
+          </div>
+          <div class="flex-1 h-px bg-white/20 mx-4"></div>
+          <div class="flex items-center opacity-50">
+            <span class="w-7 h-7 rounded-full border-2 border-white/40 text-white/60 text-xs font-black flex items-center justify-center">2</span>
+            <span class="text-white/60 text-xs font-semibold ml-2">Positionen erfassen</span>
+          </div>
+          <div class="flex-1 h-px bg-white/20 mx-4"></div>
+          <div class="flex items-center opacity-50">
+            <span class="w-7 h-7 rounded-full border-2 border-white/40 text-white/60 text-xs font-black flex items-center justify-center">3</span>
+            <span class="text-white/60 text-xs font-semibold ml-2">Bestätigen & Einreichen</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="p-8 max-w-3xl">
+        <h2 class="text-xl font-bold text-glutz-navy mb-6">Vorgang anlegen</h2>
+        <div class="space-y-5">
+          <!-- Customer -->
+          <div class="grid grid-cols-2 gap-5">
+            <div>
+              <label class="block text-xs font-semibold text-glutz-navy mb-1.5 uppercase tracking-wide">Kunde <span class="text-glutz-red">*</span></label>
+              <select class="w-full border border-slate-200 rounded-lg px-3 py-2.5 text-sm text-glutz-navy bg-white focus:border-glutz-navy outline-none appearance-none cursor-pointer">
+                <option>Beispiel AG</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-glutz-navy mb-1.5 uppercase tracking-wide">Ansprechpartner <span class="text-glutz-red">*</span></label>
+              <select class="w-full border border-slate-200 rounded-lg px-3 py-2.5 text-sm text-glutz-navy bg-white focus:border-glutz-navy outline-none appearance-none cursor-pointer">
+                <option>Max Mustermann</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Category -->
+          <div>
+            <label class="block text-xs font-semibold text-glutz-navy mb-1.5 uppercase tracking-wide">Kategorie <span class="text-glutz-red">*</span></label>
+            <select class="w-full border border-slate-200 rounded-lg px-3 py-2.5 text-sm text-glutz-navy bg-white focus:border-glutz-navy outline-none appearance-none cursor-pointer">
+              <option>Mangel / Reklamation</option>
+              <option>Falschlieferung</option>
+              <option>Serviceauftrag</option>
+              <option>Sonstige</option>
+            </select>
+          </div>
+
+          <!-- Alt delivery address toggle -->
+          <div class="border border-slate-200 rounded-xl p-4">
+            <div class="flex items-center justify-between">
+              <div>
+                <p class="text-sm font-semibold text-glutz-navy">Abweichende Lieferadresse</p>
+                <p class="text-xs text-slate-500 mt-0.5">Falls die Ware nicht an die Standardadresse geliefert werden soll.</p>
+              </div>
+              <!-- Toggle off state -->
+              <button class="w-11 h-6 rounded-full bg-slate-200 flex items-center px-0.5 transition-colors">
+                <span class="w-5 h-5 rounded-full bg-white shadow-sm transition-transform"></span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Internal note -->
+          <div>
+            <label class="block text-xs font-semibold text-glutz-navy mb-1.5 uppercase tracking-wide">Interne Bemerkung</label>
+            <textarea rows="3" class="w-full border border-slate-200 rounded-lg px-3 py-2.5 text-sm text-glutz-navy placeholder-slate-400 focus:border-glutz-navy outline-none resize-none" placeholder="Optionale interne Hinweise…"></textarea>
+          </div>
+
+          <div class="flex gap-3 pt-2">
+            <button class="flex-1 bg-glutz-navy text-white font-semibold text-sm py-3 rounded-lg hover:bg-glutz-navy-600 transition-colors">
+              Kopf speichern & Positionen erfassen →
+            </button>
+            <button class="border border-slate-200 text-slate-600 font-semibold text-sm py-3 px-5 rounded-lg hover:bg-slate-50 transition-colors">
+              Abbrechen
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       6. POSITIONSERFASSUNG
+       ============================================================ -->
+  <section id="positions">
+    <div class="mb-8">
+      <p class="text-glutz-cyan text-xs font-bold uppercase tracking-widest mb-1">06</p>
+      <h2 class="text-3xl font-black text-glutz-navy">Positionserfassung</h2>
+      <p class="text-slate-500 mt-1">Wizard-Schritt 2: Einzelne Positionen anlegen.</p>
+    </div>
+    <div class="demo-frame bg-white p-8">
+      <!-- Position card -->
+      <div class="flex items-center justify-between mb-5">
+        <h2 class="text-base font-bold text-glutz-navy">VRG-2026-0047 · Positionen</h2>
+        <button class="bg-glutz-navy text-white text-xs font-semibold px-4 py-2 rounded-lg flex items-center gap-1.5">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 4v16m8-8H4"/></svg>
+          Position hinzufügen
+        </button>
+      </div>
+
+      <!-- Position 1 – expanded -->
+      <div class="border border-glutz-navy rounded-xl overflow-hidden mb-4">
+        <div class="bg-glutz-navy px-5 py-3.5 flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <span class="bg-glutz-cyan text-glutz-navy text-xs font-black px-2.5 py-0.5 rounded-full">POS 01</span>
+            <span class="text-white text-sm font-semibold">Artikel A-1001 – 2 Stk.</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <button class="text-white/60 hover:text-white p-1 rounded transition-colors" title="Kopieren">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+            </button>
+            <button class="text-white/60 hover:text-glutz-red p-1 rounded transition-colors" title="Löschen">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+            </button>
+          </div>
+        </div>
+        <div class="p-6 space-y-4">
+          <div class="grid grid-cols-3 gap-4">
+            <div>
+              <label class="block text-xs font-semibold text-glutz-navy mb-1.5 uppercase tracking-wide">Kategorie <span class="text-glutz-red">*</span></label>
+              <select class="w-full border border-slate-200 rounded-lg px-3 py-2.5 text-sm text-glutz-navy bg-white focus:border-glutz-navy outline-none">
+                <option>Gruppe A</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-glutz-navy mb-1.5 uppercase tracking-wide">Typ <span class="text-glutz-red">*</span></label>
+              <select class="w-full border border-slate-200 rounded-lg px-3 py-2.5 text-sm text-glutz-navy bg-white outline-none">
+                <option>Standard</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-glutz-navy mb-1.5 uppercase tracking-wide">Artikelnummer</label>
+              <input type="text" value="ART-1001" class="w-full border border-slate-200 rounded-lg px-3 py-2.5 text-sm text-glutz-navy focus:border-glutz-navy outline-none" />
+            </div>
+          </div>
+          <div class="grid grid-cols-4 gap-4">
+            <div>
+              <label class="block text-xs font-semibold text-glutz-navy mb-1.5 uppercase tracking-wide">Anzahl <span class="text-glutz-red">*</span></label>
+              <input type="number" value="2" class="w-full border border-slate-200 rounded-lg px-3 py-2.5 text-sm text-glutz-navy focus:border-glutz-navy outline-none" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-glutz-navy mb-1.5 uppercase tracking-wide">Seriennummer</label>
+              <input type="text" value="SN-2024-887744" class="w-full border border-slate-200 rounded-lg px-3 py-2.5 text-sm text-glutz-navy focus:border-glutz-navy outline-none" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-glutz-navy mb-1.5 uppercase tracking-wide">Variante</label>
+              <input type="text" placeholder="z.B. V2" class="w-full border border-slate-200 rounded-lg px-3 py-2.5 text-sm text-glutz-navy placeholder-slate-400 focus:border-glutz-navy outline-none" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-glutz-navy mb-1.5 uppercase tracking-wide">Lieferschein-Ref.</label>
+              <input type="text" value="LS-2025-44120" class="w-full border border-slate-200 rounded-lg px-3 py-2.5 text-sm text-glutz-navy focus:border-glutz-navy outline-none" />
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-semibold text-glutz-navy mb-1.5 uppercase tracking-wide">Grund <span class="text-glutz-red">*</span></label>
+              <select class="w-full border border-slate-200 rounded-lg px-3 py-2.5 text-sm text-glutz-navy bg-white outline-none">
+                <option>Mangel / Reklamation</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-glutz-navy mb-1.5 uppercase tracking-wide">Bearbeitungsart <span class="text-glutz-red">*</span></label>
+              <select class="w-full border border-slate-200 rounded-lg px-3 py-2.5 text-sm text-glutz-navy bg-white outline-none">
+                <option>Reparatur</option>
+                <option>Gutschrift</option>
+              </select>
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-glutz-navy mb-1.5 uppercase tracking-wide">Beschreibung <span class="text-glutz-red">*</span></label>
+            <textarea rows="2" class="w-full border border-slate-200 rounded-lg px-3 py-2.5 text-sm text-glutz-navy focus:border-glutz-navy outline-none resize-none" placeholder="Bitte beschreiben Sie den Sachverhalt möglichst genau…"></textarea>
+          </div>
+          <!-- File upload -->
+          <div>
+            <label class="block text-xs font-semibold text-glutz-navy mb-1.5 uppercase tracking-wide">Dateianhänge</label>
+            <div class="border-2 border-dashed border-slate-200 rounded-xl p-5 text-center hover:border-glutz-navy transition-colors cursor-pointer">
+              <svg class="w-8 h-8 text-slate-300 mx-auto mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"/></svg>
+              <p class="text-xs text-slate-500">Dateien hierher ziehen oder <span class="text-glutz-navy font-semibold">durchsuchen</span></p>
+              <p class="text-[11px] text-slate-400 mt-1">PNG, JPG, PDF bis 20 MB</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Position 2 – collapsed -->
+      <div class="border border-slate-200 rounded-xl overflow-hidden mb-6">
+        <div class="px-5 py-3.5 flex items-center justify-between hover:bg-slate-50 cursor-pointer transition-colors">
+          <div class="flex items-center gap-3">
+            <span class="bg-slate-100 text-slate-600 text-xs font-black px-2.5 py-0.5 rounded-full">POS 02</span>
+            <span class="text-glutz-navy text-sm font-semibold">Artikel A-1002 – 1 Stk.</span>
+          </div>
+          <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+        </div>
+      </div>
+
+      <div class="flex gap-3">
+        <button class="flex-1 bg-glutz-navy text-white font-semibold text-sm py-3 rounded-lg">
+          Weiter zur Bestätigung →
+        </button>
+        <button class="border border-slate-200 text-slate-600 font-semibold text-sm py-3 px-5 rounded-lg">
+          Als Entwurf speichern
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       7. INTERNER PROZESS
+       ============================================================ -->
+  <section id="internal">
+    <div class="mb-8">
+      <p class="text-glutz-cyan text-xs font-bold uppercase tracking-widest mb-1">07</p>
+      <h2 class="text-3xl font-black text-glutz-navy">Interner Prozess</h2>
+      <p class="text-slate-500 mt-1">Erfassung – Eingang – Prüfung – Abschluss</p>
+    </div>
+
+    <!-- Process Timeline -->
+    <div class="grid grid-cols-4 gap-0 mb-8 overflow-hidden rounded-xl border border-slate-200">
+      <div class="bg-glutz-navy text-white p-5 relative">
+        <div class="text-glutz-cyan text-[10px] font-bold uppercase tracking-widest mb-1">Schritt 1</div>
+        <h3 class="font-bold text-sm mb-1">Erfasst</h3>
+        <p class="text-white/50 text-xs">Ein Benutzer hat den Vorgang eingereicht.</p>
+        <span class="absolute right-0 top-1/2 -translate-y-1/2 translate-x-1/2 w-4 h-4 rotate-45 bg-glutz-navy border-r border-t border-slate-200 z-10"></span>
+      </div>
+      <div class="bg-glutz-navy-50 border-r border-slate-200 p-5 relative">
+        <div class="text-slate-400 text-[10px] font-bold uppercase tracking-widest mb-1">Schritt 2</div>
+        <h3 class="font-bold text-sm text-glutz-navy mb-1">Eingang</h3>
+        <p class="text-slate-500 text-xs">Eingangsprüfung der Angaben.</p>
+        <span class="absolute right-0 top-1/2 -translate-y-1/2 translate-x-1/2 w-4 h-4 rotate-45 bg-glutz-navy-50 border-r border-t border-slate-200 z-10"></span>
+      </div>
+      <div class="bg-slate-50 border-r border-slate-200 p-5 relative">
+        <div class="text-slate-400 text-[10px] font-bold uppercase tracking-widest mb-1">Schritt 3</div>
+        <h3 class="font-bold text-sm text-glutz-navy mb-1">Prüfung</h3>
+        <p class="text-slate-500 text-xs">Analyse, Bearbeitung, Dokumentation.</p>
+        <span class="absolute right-0 top-1/2 -translate-y-1/2 translate-x-1/2 w-4 h-4 rotate-45 bg-slate-50 border-r border-t border-slate-200 z-10"></span>
+      </div>
+      <div class="bg-white p-5">
+        <div class="text-slate-400 text-[10px] font-bold uppercase tracking-widest mb-1">Schritt 4</div>
+        <h3 class="font-bold text-sm text-glutz-navy mb-1">Abschluss</h3>
+        <p class="text-slate-500 text-xs">Versand oder Gutschrift, Position abschliessen.</p>
+      </div>
+    </div>
+
+    <!-- Internal processing form -->
+    <div class="demo-frame bg-white p-8">
+      <div class="flex items-center justify-between mb-6">
+        <div>
+          <h2 class="text-lg font-bold text-glutz-navy">VRG-2026-0047-01 · Interne Bearbeitung</h2>
+          <p class="text-xs text-slate-400 mt-0.5">Artikel A-1001 · 2 Stk. · Mangel / Reklamation</p>
+        </div>
+        <span class="inline-flex items-center gap-1.5 bg-purple-50 text-purple-700 text-xs font-semibold px-3 py-1.5 rounded-full">
+          <span class="w-2 h-2 rounded-full bg-glutz-purple"></span>In Prüfung
+        </span>
+      </div>
+
+      <div class="grid grid-cols-2 gap-8">
+        <!-- Left: Internal data -->
+        <div class="space-y-4">
+          <h3 class="text-xs font-bold text-glutz-navy uppercase tracking-widest pb-2 border-b border-slate-100">Interne Daten</h3>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-semibold text-glutz-navy mb-1.5 uppercase tracking-wide">Erfassungsdatum</label>
+              <input type="date" class="w-full border border-slate-200 rounded-lg px-3 py-2 text-sm text-glutz-navy focus:border-glutz-navy outline-none" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-glutz-navy mb-1.5 uppercase tracking-wide">Interne Referenz</label>
+              <input type="text" placeholder="z.B. ART-1001-A" class="w-full border border-slate-200 rounded-lg px-3 py-2 text-sm placeholder-slate-400 focus:border-glutz-navy outline-none" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-glutz-navy mb-1.5 uppercase tracking-wide">Belegposition</label>
+              <input type="text" class="w-full border border-slate-200 rounded-lg px-3 py-2 text-sm text-glutz-navy focus:border-glutz-navy outline-none" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-glutz-navy mb-1.5 uppercase tracking-wide">Auftragsnummer</label>
+              <input type="text" class="w-full border border-slate-200 rounded-lg px-3 py-2 text-sm text-glutz-navy focus:border-glutz-navy outline-none" />
+            </div>
+          </div>
+          <!-- Query -->
+          <div class="border border-amber-200 bg-amber-50 rounded-xl p-4">
+            <div class="flex items-center justify-between mb-2">
+              <p class="text-xs font-bold text-amber-700 uppercase tracking-wide">Rückfrage</p>
+              <button class="text-xs text-amber-700 font-semibold underline">Senden</button>
+            </div>
+            <textarea rows="2" class="w-full text-xs border border-amber-200 rounded-lg px-3 py-2 bg-white focus:border-amber-400 outline-none resize-none text-glutz-navy" placeholder="Rückfrage formulieren…">Bitte übermitteln Sie uns weitere Details zum Sachverhalt.</textarea>
+          </div>
+        </div>
+
+        <!-- Right: Processing documentation -->
+        <div class="space-y-4">
+          <h3 class="text-xs font-bold text-glutz-navy uppercase tracking-widest pb-2 border-b border-slate-100">Bearbeitungsdokumentation</h3>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-semibold text-glutz-navy mb-1.5 uppercase tracking-wide">Bearbeitungsart</label>
+              <select class="w-full border border-slate-200 rounded-lg px-3 py-2 text-sm text-glutz-navy bg-white outline-none">
+                <option>Reparatur</option>
+                <option>Gutschrift</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-glutz-navy mb-1.5 uppercase tracking-wide">Kostenpauschale</label>
+              <div class="relative">
+                <span class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-sm">CHF</span>
+                <input type="number" class="w-full border border-slate-200 rounded-lg pl-12 pr-3 py-2 text-sm text-glutz-navy focus:border-glutz-navy outline-none" placeholder="0.00" />
+              </div>
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-glutz-navy mb-1.5 uppercase tracking-wide">Ursache</label>
+            <select class="w-full border border-slate-200 rounded-lg px-3 py-2 text-sm text-glutz-navy bg-white outline-none">
+              <option>Materialfehler</option>
+              <option>Montagefehler</option>
+              <option>Verschleiss</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-glutz-navy mb-1.5 uppercase tracking-wide">Kommentar Bearbeitungsart</label>
+            <textarea rows="2" class="w-full border border-slate-200 rounded-lg px-3 py-2 text-sm text-glutz-navy focus:border-glutz-navy outline-none resize-none" placeholder="Freitext…"></textarea>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-glutz-navy mb-1.5 uppercase tracking-wide">Kommentar Ursache</label>
+            <textarea rows="2" class="w-full border border-slate-200 rounded-lg px-3 py-2 text-sm text-glutz-navy focus:border-glutz-navy outline-none resize-none" placeholder="Freitext…"></textarea>
+          </div>
+        </div>
+      </div>
+
+      <!-- Close action -->
+      <div class="mt-6 pt-5 border-t border-slate-100 flex items-center gap-3">
+        <button class="bg-glutz-green text-white font-semibold text-sm py-2.5 px-6 rounded-lg hover:opacity-90 transition-opacity flex items-center gap-2">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          Position abschliessen – Versand
+        </button>
+        <button class="bg-glutz-navy-50 text-glutz-navy font-semibold text-sm py-2.5 px-6 rounded-lg hover:bg-glutz-navy-100 transition-colors flex items-center gap-2">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
+          Position abschliessen – Gutschrift
+        </button>
+        <button class="border border-slate-200 text-slate-600 font-semibold text-sm py-2.5 px-5 rounded-lg ml-auto">Zwischenspeichern</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       8. ADMIN-BEREICH
+       ============================================================ -->
+  <section id="admin">
+    <div class="mb-8">
+      <p class="text-glutz-cyan text-xs font-bold uppercase tracking-widest mb-1">08</p>
+      <h2 class="text-3xl font-black text-glutz-navy">Admin-Bereich</h2>
+      <p class="text-slate-500 mt-1">Stammdatenpflege für Kategorien, Gruppen, Bearbeitungsarten und weitere Referenzdaten.</p>
+    </div>
+    <div class="demo-frame bg-white">
+      <!-- Admin tabs -->
+      <div class="border-b border-slate-100 px-6 flex gap-0">
+        <button class="text-xs font-semibold py-4 px-4 border-b-2 border-glutz-navy text-glutz-navy">Kategorien</button>
+        <button class="text-xs font-medium py-4 px-4 border-b-2 border-transparent text-slate-500 hover:text-glutz-navy transition-colors">Gruppen</button>
+        <button class="text-xs font-medium py-4 px-4 border-b-2 border-transparent text-slate-500 hover:text-glutz-navy transition-colors">Typen</button>
+        <button class="text-xs font-medium py-4 px-4 border-b-2 border-transparent text-slate-500 hover:text-glutz-navy transition-colors">Bearbeitungsarten</button>
+        <button class="text-xs font-medium py-4 px-4 border-b-2 border-transparent text-slate-500 hover:text-glutz-navy transition-colors">Ursachen</button>
+        <button class="text-xs font-medium py-4 px-4 border-b-2 border-transparent text-slate-500 hover:text-glutz-navy transition-colors">Adressen</button>
+        <button class="text-xs font-medium py-4 px-4 border-b-2 border-transparent text-slate-500 hover:text-glutz-navy transition-colors">Benutzer</button>
+        <button class="text-xs font-medium py-4 px-4 border-b-2 border-transparent text-slate-500 hover:text-glutz-navy transition-colors">Kunden</button>
+      </div>
+      <div class="p-6">
+        <div class="flex items-center justify-between mb-4">
+          <h3 class="text-sm font-bold text-glutz-navy">Kategorien verwalten</h3>
+          <button class="bg-glutz-navy text-white text-xs font-semibold px-4 py-2 rounded-lg flex items-center gap-1.5">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 4v16m8-8H4"/></svg>
+            Neu
+          </button>
+        </div>
+        <table class="w-full text-sm">
+          <thead class="bg-slate-50 border-y border-slate-100">
+            <tr>
+              <th class="text-left px-4 py-3 text-xs font-semibold text-slate-500 uppercase tracking-wide">Bezeichnung</th>
+              <th class="text-left px-4 py-3 text-xs font-semibold text-slate-500 uppercase tracking-wide">Erlaubte Bearbeitungsarten</th>
+              <th class="text-left px-4 py-3 text-xs font-semibold text-slate-500 uppercase tracking-wide">Status</th>
+              <th class="px-4 py-3"></th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-50">
+            <tr class="hover:bg-slate-50/50 transition-colors">
+              <td class="px-4 py-3 font-medium text-glutz-navy">Mangel / Reklamation</td>
+              <td class="px-4 py-3"><div class="flex gap-1 flex-wrap"><span class="text-xs bg-glutz-navy-50 text-glutz-navy px-2 py-0.5 rounded-full">Reparatur</span><span class="text-xs bg-glutz-navy-50 text-glutz-navy px-2 py-0.5 rounded-full">Gutschrift</span></div></td>
+              <td class="px-4 py-3"><span class="inline-flex items-center gap-1 text-xs font-semibold text-glutz-green"><span class="w-1.5 h-1.5 rounded-full bg-glutz-green"></span>Aktiv</span></td>
+              <td class="px-4 py-3 text-right"><button class="text-xs text-glutz-navy font-medium hover:text-glutz-cyan">Bearbeiten</button></td>
+            </tr>
+            <tr class="hover:bg-slate-50/50 transition-colors">
+              <td class="px-4 py-3 font-medium text-glutz-navy">Falschlieferung</td>
+              <td class="px-4 py-3"><div class="flex gap-1 flex-wrap"><span class="text-xs bg-glutz-navy-50 text-glutz-navy px-2 py-0.5 rounded-full">Gutschrift</span></div></td>
+              <td class="px-4 py-3"><span class="inline-flex items-center gap-1 text-xs font-semibold text-glutz-green"><span class="w-1.5 h-1.5 rounded-full bg-glutz-green"></span>Aktiv</span></td>
+              <td class="px-4 py-3 text-right"><button class="text-xs text-glutz-navy font-medium hover:text-glutz-cyan">Bearbeiten</button></td>
+            </tr>
+            <tr class="hover:bg-slate-50/50 transition-colors">
+              <td class="px-4 py-3 font-medium text-glutz-navy">Serviceauftrag</td>
+              <td class="px-4 py-3"><div class="flex gap-1 flex-wrap"><span class="text-xs bg-glutz-navy-50 text-glutz-navy px-2 py-0.5 rounded-full">Reparatur</span></div></td>
+              <td class="px-4 py-3"><span class="inline-flex items-center gap-1 text-xs font-semibold text-glutz-green"><span class="w-1.5 h-1.5 rounded-full bg-glutz-green"></span>Aktiv</span></td>
+              <td class="px-4 py-3 text-right"><button class="text-xs text-glutz-navy font-medium hover:text-glutz-cyan">Bearbeiten</button></td>
+            </tr>
+            <tr class="hover:bg-slate-50/50 transition-colors opacity-50">
+              <td class="px-4 py-3 font-medium text-glutz-navy">Sonstige (alt)</td>
+              <td class="px-4 py-3">–</td>
+              <td class="px-4 py-3"><span class="inline-flex items-center gap-1 text-xs font-semibold text-slate-400"><span class="w-1.5 h-1.5 rounded-full bg-slate-300"></span>Inaktiv</span></td>
+              <td class="px-4 py-3 text-right"><button class="text-xs text-glutz-navy font-medium hover:text-glutz-cyan">Bearbeiten</button></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       9. COMPONENTS – Buttons, Badges, Audit Trail
+       ============================================================ -->
+  <section id="components">
+    <div class="mb-8">
+      <p class="text-glutz-cyan text-xs font-bold uppercase tracking-widest mb-1">09</p>
+      <h2 class="text-3xl font-black text-glutz-navy">Komponenten</h2>
+      <p class="text-slate-500 mt-1">Buttons, Status-Badges, Audit Trail, Toasts.</p>
+    </div>
+
+    <div class="grid grid-cols-2 gap-6">
+      <!-- Buttons -->
+      <div class="demo-frame p-6">
+        <h3 class="text-xs font-bold text-glutz-navy uppercase tracking-widest mb-4">Buttons</h3>
+        <div class="space-y-3">
+          <div class="flex flex-wrap gap-2">
+            <button class="bg-glutz-navy text-white font-semibold text-sm py-2.5 px-5 rounded-lg">Primary</button>
+            <button class="bg-glutz-cyan text-white font-semibold text-sm py-2.5 px-5 rounded-lg">Sekundär</button>
+            <button class="border-2 border-glutz-navy text-glutz-navy font-semibold text-sm py-2.5 px-5 rounded-lg">Outline</button>
+            <button class="bg-slate-100 text-slate-600 font-semibold text-sm py-2.5 px-5 rounded-lg">Ghost</button>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button class="bg-glutz-green text-white font-semibold text-sm py-2.5 px-5 rounded-lg">Abschliessen</button>
+            <button class="bg-glutz-red text-white font-semibold text-sm py-2.5 px-5 rounded-lg">Löschen</button>
+            <button class="bg-amber-400 text-white font-semibold text-sm py-2.5 px-5 rounded-lg">Warnung</button>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button class="bg-glutz-navy text-white font-semibold text-xs py-1.5 px-3 rounded">Klein</button>
+            <button class="bg-glutz-navy text-white font-semibold text-sm py-2.5 px-5 rounded-lg">Mittel</button>
+            <button class="bg-glutz-navy text-white font-semibold text-base py-3 px-7 rounded-xl">Gross</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Status Badges -->
+      <div class="demo-frame p-6">
+        <h3 class="text-xs font-bold text-glutz-navy uppercase tracking-widest mb-4">Status-Badges</h3>
+        <div class="space-y-2">
+          <div class="flex flex-wrap gap-2">
+            <span class="inline-flex items-center gap-1.5 bg-slate-100 text-slate-600 text-xs font-semibold px-3 py-1.5 rounded-full"><span class="w-1.5 h-1.5 rounded-full bg-slate-400"></span>Entwurf</span>
+            <span class="inline-flex items-center gap-1.5 bg-glutz-navy-50 text-glutz-navy text-xs font-semibold px-3 py-1.5 rounded-full"><span class="w-1.5 h-1.5 rounded-full bg-glutz-navy"></span>Erfasst</span>
+            <span class="inline-flex items-center gap-1.5 bg-blue-50 text-blue-700 text-xs font-semibold px-3 py-1.5 rounded-full"><span class="w-1.5 h-1.5 rounded-full bg-glutz-blue"></span>In Bearbeitung</span>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <span class="inline-flex items-center gap-1.5 bg-amber-50 text-amber-700 text-xs font-semibold px-3 py-1.5 rounded-full"><span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>Feedback erforderlich</span>
+            <span class="inline-flex items-center gap-1.5 bg-purple-50 text-purple-700 text-xs font-semibold px-3 py-1.5 rounded-full"><span class="w-1.5 h-1.5 rounded-full bg-glutz-purple"></span>In Prüfung</span>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <span class="inline-flex items-center gap-1.5 bg-emerald-50 text-emerald-700 text-xs font-semibold px-3 py-1.5 rounded-full"><span class="w-1.5 h-1.5 rounded-full bg-glutz-green"></span>Abgeschlossen</span>
+            <span class="inline-flex items-center gap-1.5 bg-cyan-50 text-cyan-700 text-xs font-semibold px-3 py-1.5 rounded-full"><span class="w-1.5 h-1.5 rounded-full bg-glutz-cyan"></span>Versandbereit</span>
+            <span class="inline-flex items-center gap-1.5 bg-red-50 text-red-700 text-xs font-semibold px-3 py-1.5 rounded-full"><span class="w-1.5 h-1.5 rounded-full bg-glutz-red"></span>Storniert</span>
+          </div>
+          <!-- Role badges -->
+          <div class="pt-2 border-t border-slate-100 mt-2 flex flex-wrap gap-2">
+            <span class="text-[10px] font-bold uppercase tracking-wider bg-glutz-navy text-white px-2.5 py-1 rounded">Admin</span>
+            <span class="text-[10px] font-bold uppercase tracking-wider bg-glutz-blue text-white px-2.5 py-1 rounded">Verkauf</span>
+            <span class="text-[10px] font-bold uppercase tracking-wider bg-glutz-purple text-white px-2.5 py-1 rounded">Bearbeiter</span>
+            <span class="text-[10px] font-bold uppercase tracking-wider bg-slate-200 text-slate-700 px-2.5 py-1 rounded">Kunde</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Audit Trail -->
+      <div class="demo-frame p-6">
+        <h3 class="text-xs font-bold text-glutz-navy uppercase tracking-widest mb-4">Audit Trail / Änderungsprotokoll</h3>
+        <div class="space-y-0">
+          <div class="flex gap-4">
+            <div class="flex flex-col items-center">
+              <div class="w-8 h-8 rounded-full bg-glutz-green flex items-center justify-center flex-shrink-0">
+                <svg class="w-3.5 h-3.5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+              </div>
+              <div class="w-px flex-1 bg-slate-200 my-1"></div>
+            </div>
+            <div class="pb-4">
+              <p class="text-xs font-semibold text-glutz-navy">Position abgeschlossen</p>
+              <p class="text-xs text-slate-500">Status: <span class="line-through">In Prüfung</span> → <span class="text-glutz-green font-medium">Abgeschlossen</span></p>
+              <p class="text-[11px] text-slate-400 mt-0.5">Sandra Meier · 18.03.2026 14:32</p>
+            </div>
+          </div>
+          <div class="flex gap-4">
+            <div class="flex flex-col items-center">
+              <div class="w-8 h-8 rounded-full bg-glutz-blue flex items-center justify-center flex-shrink-0">
+                <svg class="w-3.5 h-3.5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
+              </div>
+              <div class="w-px flex-1 bg-slate-200 my-1"></div>
+            </div>
+            <div class="pb-4">
+              <p class="text-xs font-semibold text-glutz-navy">Artikelanzahl geändert</p>
+              <p class="text-xs text-slate-500">Feld: <em>Anzahl</em> – <span class="line-through text-glutz-red">3</span> → <span class="text-glutz-green font-medium">2</span></p>
+              <p class="text-[11px] text-slate-400 mt-0.5">Peter Keller (Eingangsprüfung) · 17.03.2026 10:05</p>
+            </div>
+          </div>
+          <div class="flex gap-4">
+            <div class="flex flex-col items-center">
+              <div class="w-8 h-8 rounded-full bg-glutz-navy flex items-center justify-center flex-shrink-0">
+                <svg class="w-3.5 h-3.5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+              </div>
+            </div>
+            <div>
+              <p class="text-xs font-semibold text-glutz-navy">Vorgang eingereicht</p>
+              <p class="text-xs text-slate-500">Neuer Vorgang erstellt · 3 Positionen</p>
+              <p class="text-[11px] text-slate-400 mt-0.5">Max Mustermann (Beispiel AG) · 15.03.2026 08:47</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Toast / Alert -->
+      <div class="demo-frame p-6">
+        <h3 class="text-xs font-bold text-glutz-navy uppercase tracking-widest mb-4">Benachrichtigungen / Toasts</h3>
+        <div class="space-y-3">
+          <div class="flex items-start gap-3 bg-emerald-50 border border-emerald-200 rounded-xl px-4 py-3">
+            <svg class="w-5 h-5 text-glutz-green flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            <div>
+              <p class="text-xs font-semibold text-emerald-800">VRG-2026-0048 erfolgreich eingereicht</p>
+              <p class="text-xs text-emerald-600 mt-0.5">Der Lieferschein wurde per E-Mail zugestellt.</p>
+            </div>
+          </div>
+          <div class="flex items-start gap-3 bg-amber-50 border border-amber-200 rounded-xl px-4 py-3">
+            <svg class="w-5 h-5 text-amber-500 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
+            <div>
+              <p class="text-xs font-semibold text-amber-800">Rückfrage vom internen Bearbeiter</p>
+              <p class="text-xs text-amber-600 mt-0.5">VRG-2026-0047-01 wartet auf Ihre Antwort.</p>
+            </div>
+          </div>
+          <div class="flex items-start gap-3 bg-red-50 border border-red-200 rounded-xl px-4 py-3">
+            <svg class="w-5 h-5 text-glutz-red flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2m7-2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            <div>
+              <p class="text-xs font-semibold text-red-800">Pflichtfelder nicht vollständig</p>
+              <p class="text-xs text-red-600 mt-0.5">Bitte füllen Sie Anzahl und Kategorie aus.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       TAILWIND CONFIG REFERENCE
+       ============================================================ -->
+  <section class="border-t border-slate-100 pt-16">
+    <div class="mb-6">
+      <p class="text-glutz-cyan text-xs font-bold uppercase tracking-widest mb-1">Referenz</p>
+      <h2 class="text-3xl font-black text-glutz-navy">Tailwind Konfiguration</h2>
+    </div>
+    <div class="bg-glutz-navy rounded-2xl p-6 overflow-auto">
+      <pre class="text-glutz-cyan text-xs leading-relaxed font-mono"><span class="text-white/40">// tailwind.config.js</span>
+<span class="text-white">module.exports = {</span>
+  <span class="text-white">theme: {</span>
+    <span class="text-white">extend: {</span>
+      <span class="text-white">colors: {</span>
+        <span class="text-glutz-cyan">glutz</span><span class="text-white">: {</span>
+          <span class="text-white/60">navy</span><span class="text-white">:       </span><span class="text-green-300">'#0d2351'</span><span class="text-white">,  </span><span class="text-white/30">// Primärfarbe, Sidebar, Headlines</span>
+          <span class="text-white/60">'navy-700'</span><span class="text-white">: </span><span class="text-green-300">'#162c62'</span><span class="text-white">,</span>
+          <span class="text-white/60">'navy-600'</span><span class="text-white">: </span><span class="text-green-300">'#1e3a7a'</span><span class="text-white">,</span>
+          <span class="text-white/60">'navy-400'</span><span class="text-white">: </span><span class="text-green-300">'#2a4ea6'</span><span class="text-white">,</span>
+          <span class="text-white/60">'navy-100'</span><span class="text-white">: </span><span class="text-green-300">'#e8edf7'</span><span class="text-white">,</span>
+          <span class="text-white/60">'navy-50'</span><span class="text-white">:  </span><span class="text-green-300">'#f2f4fb'</span><span class="text-white">,</span>
+          <span class="text-white/60">red</span><span class="text-white">:        </span><span class="text-green-300">'#e8442a'</span><span class="text-white">,  </span><span class="text-white/30">// Fehler, Aktiv-Nav</span>
+          <span class="text-white/60">green</span><span class="text-white">:      </span><span class="text-green-300">'#00cc8e'</span><span class="text-white">,  </span><span class="text-white/30">// Erfolg, Abgeschlossen</span>
+          <span class="text-white/60">blue</span><span class="text-white">:       </span><span class="text-green-300">'#1a35d0'</span><span class="text-white">,  </span><span class="text-white/30">// Info, In Bearbeitung</span>
+          <span class="text-white/60">purple</span><span class="text-white">:     </span><span class="text-green-300">'#8c44c8'</span><span class="text-white">,  </span><span class="text-white/30">// In Prüfung</span>
+          <span class="text-white/60">cyan</span><span class="text-white">:       </span><span class="text-green-300">'#00c8d7'</span><span class="text-white">,  </span><span class="text-white/30">// Akzent, CTA-Highlight</span>
+        <span class="text-white">},</span>
+      <span class="text-white">},</span>
+      <span class="text-white">fontFamily: {</span>
+        <span class="text-white/60">sans</span><span class="text-white">: [</span><span class="text-green-300">'Inter'</span><span class="text-white">, </span><span class="text-green-300">'ui-sans-serif'</span><span class="text-white">, </span><span class="text-green-300">'system-ui'</span><span class="text-white">],</span>
+      <span class="text-white">},</span>
+    <span class="text-white">},</span>
+  <span class="text-white">},</span>
+<span class="text-white">}</span></pre>
+    </div>
+  </section>
+
+</main>
+
+<footer class="bg-glutz-navy mt-24 py-10">
+  <div class="max-w-7xl mx-auto px-6 flex items-center justify-between">
+    <div>
+      <span class="text-white font-black text-xl">Glutz</span>
+      <p class="text-white/40 text-xs mt-1">Design-System – UI-Referenz v1.0 · März 2026</p>
+    </div>
+    <p class="text-white/30 text-xs">Tailwind CSS · Inter · B2B Modern</p>
+  </div>
+</footer>
+
+</body>
+</html>

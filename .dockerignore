@@ -1,0 +1,26 @@
+# Nicht ins Docker-Image / in den Build-Kontext übernehmen
+.git
+.github
+.claude
+.venv
+venv
+__pycache__
+**/__pycache__
+*.pyc
+.pytest_cache
+.ruff_cache
+.coverage
+htmlcov
+
+# Secrets — niemals ins Image
+.env
+.env.*
+
+# Nur für Entwicklung/Doku relevant
+tests
+docs
+node_modules
+tools/bin
+*.md
+init.ps1
+vibe-coding-cheatsheet.html

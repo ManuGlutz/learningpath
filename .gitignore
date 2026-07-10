@@ -1,0 +1,32 @@
+# Konfiguration mit Passwoertern
+.env
+
+# Generiertes Tailwind-CSS (Build: tools/build-css.ps1, Dockerfile, CI)
+app/static/css/app.css
+
+# Lokal heruntergeladene Build-Werkzeuge (Tailwind-CLI)
+tools/bin/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+*.egg-info/
+.ruff_cache/
+
+# Tests / Coverage
+.pytest_cache/
+.coverage
+htmlcov/
+
+# JavaScript-Pakete (falls Variante B / React genutzt wird)
+node_modules/
+dist/
+
+# Windows-Systemdateien
+Thumbs.db
+desktop.ini
+
+# Lokale Claude Code Settings (Permissions je Entwickler)
+.claude/settings.local.json

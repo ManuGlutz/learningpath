@@ -1,0 +1,18 @@
+# Einheitliche Zeilenenden: LF im Repository (wichtig für Shell-Skripte in Docker-Containern
+# und saubere Diffs bei gemischten Windows-/Linux-Umgebungen).
+* text=auto eol=lf
+
+# PowerShell-Skripte klassisch mit CRLF
+*.ps1 text eol=crlf
+*.bat text eol=crlf
+*.cmd text eol=crlf
+
+# Binärdateien
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.pdf binary
+*.woff binary
+*.woff2 binary

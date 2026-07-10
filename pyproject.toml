@@ -1,0 +1,68 @@
+[project]
+name = "project-name"
+version = "0.1.0"
+description = "Beschreibung des Projekts"
+requires-python = ">=3.12"
+# Direkte Dependencies (Versions-Untergrenzen). Die exakt gepinnten Stände liegen in
+# requirements.txt (Laufzeit) und requirements-dev.txt (inkl. Ruff/pytest) — nach jeder
+# Änderung hier beide mit `uv pip compile` neu erzeugen (Kommando im Kopf der Lock-Dateien).
+dependencies = [
+    "fastapi[standard]>=0.136",
+    "sqlalchemy>=2.0",
+    "alembic>=1.18",
+    "psycopg2-binary>=2.9",
+    "pydantic-settings>=2.14",
+    "jinja2>=3.1",
+]
+
+[dependency-groups]
+dev = [
+    "ruff>=0.15",
+    "pytest>=9.0",
+    "httpx>=0.28",
+    "pre-commit>=4.0",
+    "pyright>=1.1",
+    "pytest-cov>=6.0",
+    "pip-audit>=2.7",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "S"]
+
+[tool.ruff.lint.per-file-ignores]
+# assert ist in Tests normal (S101); Test-Fixtures/Beispiel-URLs enthalten bewusst
+# Dummy-Credentials, keine echten Secrets (S105/S106/S108).
+"tests/**" = ["S101", "S105", "S106", "S108"]
+
+[tool.ruff.lint.flake8-bugbear]
+# FastAPIs Dependency-Injection-Idiom (`db: Session = Depends(get_db)`) ruft bei jedem
+# Request-Handler-Parameter eine Funktion im Default auf — das ist beabsichtigt und
+# offiziell dokumentiert, kein Bug (B008 wäre sonst bei jeder DB-Route ein Fehlalarm).
+extend-immutable-calls = [
+    "fastapi.Depends", "fastapi.Query", "fastapi.Path", "fastapi.Body",
+    "fastapi.Header", "fastapi.Cookie",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.coverage.run]
+source = ["app"]
+
+[tool.coverage.report]
+exclude_also = [
+    "if TYPE_CHECKING:",
+    "raise NotImplementedError",
+]
+
+[tool.pyright]
+include = ["app", "tests", "alembic"]
+venvPath = "."
+venv = ".venv"
+pythonVersion = "3.12"
+typeCheckingMode = "standard"

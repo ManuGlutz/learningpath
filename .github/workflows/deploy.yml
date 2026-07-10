@@ -1,0 +1,52 @@
+# Baut bei jedem Push auf `prod` das Docker-Image und pusht es in die GitHub
+# Container Registry (GHCR). Der eigentliche Deploy-Schritt ist infrastrukturabhängig
+# und unten als Skeleton hinterlegt — pro Projekt ausfüllen (siehe docs/operations.md).
+
+name: Deploy
+
+on:
+  push:
+    branches: [prod]
+
+jobs:
+  build-and-push:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: GHCR-Login
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Image-Tags ableiten
+        id: meta
+        uses: docker/metadata-action@v5
+        with:
+          images: ghcr.io/${{ github.repository }}
+          tags: |
+            type=raw,value=prod
+            type=sha
+
+      - name: Image bauen und pushen
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          push: true
+          tags: ${{ steps.meta.outputs.tags }}
+          labels: ${{ steps.meta.outputs.labels }}
+
+  # deploy:
+  #   needs: build-and-push
+  #   runs-on: ubuntu-latest
+  #   steps:
+  #     # Infrastrukturabhängig — Beispiele:
+  #     # - per SSH auf dem Zielserver: docker compose -f compose.prod.yml pull && up -d
+  #     # - via Watchtower/Portainer: Registry-Webhook auslösen
+  #     - run: echo "Deploy-Schritt pro Projekt definieren (siehe docs/operations.md)"

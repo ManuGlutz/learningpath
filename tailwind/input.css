@@ -1,0 +1,26 @@
+/* Tailwind-Quelldatei — wird von tools/build-css.ps1 (lokal), dem Dockerfile und der CI
+   zu app/static/css/app.css kompiliert. Die Datei app.css ist gitignored: nach Änderungen
+   an Templates oder an dieser Datei den Build erneut ausführen. */
+
+@import "tailwindcss";
+
+/* Templates, aus denen die verwendeten Utility-Klassen eingesammelt werden */
+@source "../app/templates";
+
+@theme {
+  /* Firmen-Farbpalette (siehe docs/design.html) */
+  --color-glutz-navy: #0d2351;
+  --color-glutz-navy-700: #162c62;
+  --color-glutz-navy-600: #1e3a7a;
+  --color-glutz-navy-400: #2a4ea6;
+  --color-glutz-navy-100: #e8edf7;
+  --color-glutz-navy-50: #f2f4fb;
+  --color-glutz-red: #e8442a;
+  --color-glutz-green: #00cc8e;
+  --color-glutz-blue: #1a35d0;
+  --color-glutz-purple: #8c44c8;
+  --color-glutz-cyan: #00c8d7;
+
+  /* Inter wird in app/static/css/fonts.css als @font-face definiert (self-hosted) */
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+}

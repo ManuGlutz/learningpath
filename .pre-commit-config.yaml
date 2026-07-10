@@ -1,0 +1,27 @@
+# Lokales Pendant zu den Claude-Code-Hooks (tools/hooks/) für Menschen, GitHub Copilot
+# und Codex — dieselben Gates greifen unabhängig vom verwendeten Werkzeug.
+#
+# Einrichtung (einmalig pro Klon):
+#   .venv\Scripts\pre-commit.exe install
+#
+# Danach laufen die Hooks automatisch bei jedem `git commit`. Manuell für alle
+# Dateien: .venv\Scripts\pre-commit.exe run --all-files
+#
+# Hinweis für Netzwerke mit TLS-Inspektion (z.B. Firmen-Proxy): Der gitleaks-Hook
+# lädt beim ersten Lauf ein Go-Toolchain-Environment herunter und kann daran
+# scheitern (CERTIFICATE_VERIFY_FAILED). Der Ruff-Hook ist davon i.d.R. nicht
+# betroffen. Falls gitleaks lokal nicht startet: CI führt den Scan zusätzlich aus
+# (.github/workflows/ci.yml) — als Zwischenlösung `SKIP=gitleaks git commit ...`.
+
+repos:
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.15.21
+    hooks:
+      - id: ruff-check
+        args: [--fix]
+      - id: ruff-format
+
+  - repo: https://github.com/gitleaks/gitleaks
+    rev: v8.30.1
+    hooks:
+      - id: gitleaks
