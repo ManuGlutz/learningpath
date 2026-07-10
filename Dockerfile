@@ -16,7 +16,7 @@ COPY app/templates/ app/templates/
 RUN tailwindcss -i tailwind/input.css -o /build/app.css --minify
 
 # Stage 2: Applikations-Image
-FROM python:3.12-slim
+FROM python:3.14-slim
 
 WORKDIR /code
 
