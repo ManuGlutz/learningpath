@@ -199,7 +199,7 @@ rich-toolkit==0.20.1
     #   fastapi-cloud-cli
 rignore==0.7.6
     # via fastapi-cloud-cli
-ruff==0.15.20
+ruff==0.15.22
     # via project-name (pyproject.toml:dev)
 sentry-sdk==2.64.0
     # via fastapi-cloud-cli
